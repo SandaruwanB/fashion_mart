@@ -3,6 +3,13 @@ import { Head, Link } from '@inertiajs/vue3';
 </script>
 
 <template>
+    <Head title="Welcome" />
+    <div class="w-full h-screen flex justify-center items-center">
+        <h1>Home page</h1>
+    </div>
+</template>
+
+<!-- <template>
     <Head title="Welcome">
         <link rel="preconnect" href="https://rsms.me/" />
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
@@ -783,4 +790,4 @@ import { Head, Link } from '@inertiajs/vue3';
         </div>
         <div class="h-14.5 hidden lg:block"></div>
     </div>
-</template>
+</template> -->
