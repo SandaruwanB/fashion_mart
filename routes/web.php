@@ -9,9 +9,18 @@ Route::get('/', function () {
 Route::get('/about', function () {
     return Inertia::render('About');
 })->name('about');
+Route::get('/contact', function () {
+    return Inertia::render('Contacts');
+})->name('contact');
+Route::get('/products', function () {
+    return Inertia::render('Products');
+})->name('products');
+Route::get('/services', function () {
+    return Inertia::render('Services');
+})->name('services');
 
 Route::get('dashboard', function () {
-    return Inertia::render('Dashboard');
+    return Inertia::render('admin/Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 require __DIR__.'/settings.php';
