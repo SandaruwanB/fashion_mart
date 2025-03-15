@@ -38,8 +38,8 @@ const links = [
 </script>
 
 <template>
-    <div class="fixed left-0 top-0 w-screen bg-gray-800 px-6 py-4">
-        <div class="container mx-auto flex w-full items-baseline justify-between">
+    <div class="fixed left-0 top-0 w-screen bg-gray-800 px-2 md:px-5 lg:px-8 py-4">
+        <div class="flex w-full items-baseline justify-between">
             <div class="hidden items-baseline md:flex">
                 <div class="hidden text-xl font-extrabold uppercase tracking-wider text-white lg:inline">Fashion Mart</div>
                 <div class="ml-10 flex">
