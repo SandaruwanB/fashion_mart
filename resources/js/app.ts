@@ -6,8 +6,11 @@ import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
 import { initializeTheme } from './composables/useAppearance';
+import { OhVueIcon, addIcons } from "oh-vue-icons";
+import { FaCopyright } from "oh-vue-icons/icons";
 
-// Extend ImportMeta interface for Vite...
+addIcons(FaCopyright);
+
 declare module 'vite/client' {
     interface ImportMetaEnv {
         readonly VITE_APP_NAME: string;
@@ -29,6 +32,7 @@ createInertiaApp({
         createApp({ render: () => h(App, props) })
             .use(plugin)
             .use(ZiggyVue)
+            .component("v-icon", OhVueIcon)
             .mount(el);
     },
     progress: {
@@ -36,5 +40,4 @@ createInertiaApp({
     },
 });
 
-// This will set light / dark mode on page load...
 initializeTheme();

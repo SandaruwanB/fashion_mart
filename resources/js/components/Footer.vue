@@ -1,6 +1,5 @@
 <script setup lang="ts">
     import { Link } from '@inertiajs/vue3';
-    import { FaCopyright } from 'oh-vue-icons/icons';
 </script>
 <template>
     <div class="w-full bg-gray-800 min-h-32 flex flex-col justify-center items-center">
@@ -12,7 +11,7 @@
             <span>icons</span>
         </div>
         <div class="pb-10">
-            <h4 class="text-white font-normal tracking-wide"><FaCopyright /> Copyright <Link :href="route('home')" class="font-extrabold uppercase text-green-500">fashion mart.</Link> Allright reserved 2025</h4>
+            <h4 class="text-white font-normal tracking-wide"><v-icon name="fa-copyright" /> Copyright <Link :href="route('home')" class="font-extrabold uppercase text-green-500">fashion mart.</Link> Allright reserved 2025</h4>
         </div>
     </div>
 </template>
