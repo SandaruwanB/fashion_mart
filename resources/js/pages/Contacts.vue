@@ -1,7 +1,37 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
-import Navbar from '@/components/Navbar.vue';
-import Footer from '@/components/Footer.vue';
+    import { Head, useForm } from '@inertiajs/vue3';
+    import Navbar from '@/components/Navbar.vue';
+    import Footer from '@/components/Footer.vue';
+    import InputError from '@/components/InputError.vue';
+
+    const form = useForm({
+        name : '',
+        email : '',
+        subject : '',
+        message : ''
+    });
+
+    const submit = ()=>{
+        form.errors.name = "";
+        form.errors.email = "";
+        form.errors.subject = "";
+        form.errors.message = "";
+
+        if (form.name == ""){
+            form.errors.name = "This field is required. *";
+        }
+        if (form.email == "" || !/\S+@\S+\.\S+/.test(form.email)){
+            form.errors.email = "Invalid email address. *";
+        }
+        if (form.subject == ""){
+            form.errors.subject = "This field is required. *";
+        }
+        if (form.message == ""){
+            form.errors.message = "This field is required. *";
+        }
+
+    }
+
 </script>
 
 <template>
@@ -43,21 +73,25 @@ import Footer from '@/components/Footer.vue';
                 </div>
             </div>
             <div class="col-span-2 mt-10 md:mt-0">
-                <form class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="w-full col-span-2 md:col-auto">
-                        <input class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Your Name">
+                        <input v-model="form.name" class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Your Name">
+                        <InputError :message="form.errors.name" />
                     </div>
                     <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Your Email">
+                        <input v-model="form.email" class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Your Email">
+                        <InputError :message="form.errors.email" />
                     </div>
                     <div class="col-span-2 mt-5">
-                        <input class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Subject">
+                        <input v-model="form.subject" class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Subject">
+                        <InputError :message="form.errors.subject" />
                     </div>
                     <div class="col-span-2 mt-5">
-                        <textarea class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" rows="4" placeholder="Message"></textarea>
+                        <textarea v-model="form.message" class="w-full px-4 py-3 border-[1px] border-gray-400 rounded-md" rows="4" placeholder="Message"></textarea>
+                        <InputError :message="form.errors.message" />
                     </div>
                     <div class="col-span-2 flex justify-center mt-3">
-                        <button class="bg-[#16a34a] text-white px-6 py-2 tracking-wide text-lg rounded-3xl hover:bg-green-700 transition-all delay-75 ease-in-out">Send Message</button>
+                        <button type="submit" class="bg-[#16a34a] text-white px-6 py-2 tracking-wide text-lg rounded-3xl hover:bg-green-700 transition-all delay-75 ease-in-out">Send Message</button>
                     </div>
                 </form>
             </div>
