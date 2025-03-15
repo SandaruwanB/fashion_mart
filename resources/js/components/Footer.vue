@@ -6,7 +6,9 @@
 <template>
     <div class="w-full bg-gray-800 min-h-32 flex flex-col justify-center items-center">
         <div class="text-white text-center pt-10 mb-5">
-            <h1>Logo</h1>
+            <div class="flex justify-center">
+                <img :src="'/images/logo.webp'" alt="logo" width="100">
+            </div>
             <h5 class=" font-extrabold italic tracking-wider">Dream Cloths At Your Doorsteps</h5>
         </div>
         <div class="py-5 mb-4">
