@@ -7,9 +7,9 @@ import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
 import { initializeTheme } from './composables/useAppearance';
 import { OhVueIcon, addIcons } from "oh-vue-icons";
-import { FaCopyright } from "oh-vue-icons/icons";
+import { FaRegularCopyright, FaTwitter, FaFacebookF, FaInstagram, FaLinkedinIn } from "oh-vue-icons/icons";
 
-addIcons(FaCopyright);
+addIcons(FaRegularCopyright, FaTwitter, FaFacebookF, FaInstagram, FaLinkedinIn);
 
 declare module 'vite/client' {
     interface ImportMetaEnv {
