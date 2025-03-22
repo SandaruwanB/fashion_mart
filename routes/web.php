@@ -22,6 +22,9 @@ Route::get('/services', function () {
 Route::get('dashboard', function () {
     return Inertia::render('admin/Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('users', function () {
+    return Inertia::render('admin/Users');
+})->middleware(['auth', 'verified'])->name('userManager');
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
