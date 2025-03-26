@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Contacts;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use App\Models\Contacts;
 
 class ContactsController extends Controller
 {
@@ -12,7 +13,7 @@ class ContactsController extends Controller
      */
     public function index()
     {
-        //
+
     }
 
     /**
@@ -20,7 +21,7 @@ class ContactsController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Contacts');
     }
 
     /**
@@ -28,13 +29,25 @@ class ContactsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required',
+            'subject' => 'required',
+            'message' => 'required'
+        ]);
+
+        $message = Contact::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'subject' => $request->subject,
+            'message' => $request->message
+        ]);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Contacts $contacts)
+    public function show(string $id)
     {
         //
     }
@@ -42,7 +55,7 @@ class ContactsController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Contacts $contacts)
+    public function edit(string $id)
     {
         //
     }
@@ -50,7 +63,7 @@ class ContactsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Contacts $contacts)
+    public function update(Request $request, string $id)
     {
         //
     }
@@ -58,7 +71,7 @@ class ContactsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Contacts $contacts)
+    public function destroy(string $id)
     {
         //
     }

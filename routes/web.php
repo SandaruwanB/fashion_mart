@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\ContactsController;
 
 Route::get('/', function () {
     return Inertia::render('Home');
@@ -9,9 +10,8 @@ Route::get('/', function () {
 Route::get('/about', function () {
     return Inertia::render('About');
 })->name('about');
-Route::get('/contact', function () {
-    return Inertia::render('Contacts');
-})->name('contact');
+Route::get('/contact', [ContactsController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactsController::class, 'store'])->name('store-contact');
 Route::get('/products', function () {
     return Inertia::render('Products');
 })->name('products');
