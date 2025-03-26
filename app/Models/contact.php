@@ -4,10 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Contacts extends Model
+class contact extends Model
 {
-    protected $table = 'contacts';
-
+    /**
+    * The attributes that are mass assignable.
+    *
+    * @var list<string>
+    */
     protected $fillable = [
         'name',
         'email',
