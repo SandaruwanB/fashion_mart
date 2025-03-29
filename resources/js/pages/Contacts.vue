@@ -51,7 +51,7 @@
         const randomMessage = messages[Math.floor(Math.random() * messages.length)];
         form.post(route('storecontact'), {
             onFinish : ()=>{
-                form.reset();
+                form.reset("name","email","subject","message");
                 showSuccessMessage("Hooray!", randomMessage);
             }
         });
@@ -59,7 +59,13 @@
     }
 
     function showSuccessMessage(title:string, message:string){
-        Swal.fire(title, message, "success");
+        Swal.fire({
+            titleText : title,
+            text : message,
+            icon : "success",
+            confirmButtonText : "Got it!",
+            confirmButtonColor : "#14A34A"
+        });
     }
 
 
