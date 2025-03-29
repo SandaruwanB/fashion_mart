@@ -1,5 +1,7 @@
 import '../css/app.css';
+import 'sweetalert2/dist/sweetalert2.min.css';
 
+import VueSweetalert2 from 'vue-sweetalert2';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
@@ -32,6 +34,7 @@ createInertiaApp({
         createApp({ render: () => h(App, props) })
             .use(plugin)
             .use(ZiggyVue)
+            .use(VueSweetalert2)
             .component("v-icon", OhVueIcon)
             .mount(el);
     },

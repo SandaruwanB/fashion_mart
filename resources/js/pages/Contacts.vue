@@ -3,6 +3,7 @@
     import Navbar from '@/components/Navbar.vue';
     import Footer from '@/components/Footer.vue';
     import InputError from '@/components/InputError.vue';
+    import Swal from 'sweetalert2';
 
     const form = useForm({
         name : '',
@@ -16,21 +17,51 @@
         form.errors.email = "";
         form.errors.subject = "";
         form.errors.message = "";
+        let error = false;
+
+        const messages = [
+            "Hooray! Your message has been sent successfully! We'll get back to you soon.",
+            "Boom! Your message is on its way. We'll reach out to you shortly!",
+            "Success! Your message was delivered. Sit back and relax while we review it.",
+            "Whoo-hoo! Thanks for reaching out! We'll be in touch soon.",
+            "Your message just took off! Expect a response shortly.",
+        ];
 
         if (form.name == ""){
             form.errors.name = "This field is required. *";
+            error = true;
         }
         if (form.email == "" || !/\S+@\S+\.\S+/.test(form.email)){
             form.errors.email = "Invalid email address. *";
+            error = true;
         }
         if (form.subject == ""){
             form.errors.subject = "This field is required. *";
+            error = true;
         }
         if (form.message == ""){
             form.errors.message = "This field is required. *";
+            error = true;
         }
 
+        if (error){
+            return;
+        }
+
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        form.post(route('storecontact'), {
+            onFinish : ()=>{
+                form.reset();
+                showSuccessMessage("Hooray!", randomMessage);
+            }
+        });
+
     }
+
+    function showSuccessMessage(title:string, message:string){
+        Swal.fire(title, message, "success");
+    }
+
 
 </script>
 

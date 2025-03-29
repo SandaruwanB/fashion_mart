@@ -11,7 +11,7 @@ Route::get('/about', function () {
     return Inertia::render('About');
 })->name('about');
 Route::get('/contact', [ContactsController::class, 'create'])->name('contact');
-Route::post('/contact', [ContactsController::class, 'store'])->name('store-contact');
+Route::post('/contact', [ContactsController::class, 'store'])->name('storecontact');
 Route::get('/products', function () {
     return Inertia::render('Products');
 })->name('products');

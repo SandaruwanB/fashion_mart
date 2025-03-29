@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-use App\Models\Contacts;
+use App\Models\Contact;
 
 class ContactsController extends Controller
 {
