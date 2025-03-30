@@ -14,15 +14,15 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('sub_name');
+            $table->string('sub_name')->nullable();
             $table->text('description');
-            $table->integer('available_qty');
-            $table->integer('sold_qty');
-            $table->float('rating');
-            $table->json('colors');
-            $table->json('images');
+            $table->integer('available_qty')->default(0);
+            $table->integer('sold_qty')->default(0);
+            $table->float('rating')->default(0.0);
+            $table->json('colors')->nullable();
+            $table->json('images')->nullable();
 
-            $table->foreignId('categ_id')->constrained('product_categs')->onDelete('no action');
+            $table->foreignId('categ_id')->nullable()->constrained('product_categs')->nullOnDelete();
 
             $table->timestamps();
         });

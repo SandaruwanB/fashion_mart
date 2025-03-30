@@ -15,4 +15,8 @@ class Sales extends Model
     public function user(){
         return $this->belongsTo(User::class, 'buyer_id');
     }
+
+    public function salesLines(){
+        return $this->hasMany(SalesLines::class, 'order_id');
+    }
 }

@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
+            $table->string('code');
+            $table->string('status')->default("draft");
+
+            $table->foreignId('buyer_id')->nullable()->constrained('users')->nullOnDelete();
+
             $table->timestamps();
         });
     }
