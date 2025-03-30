@@ -3,6 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\ContactsController;
+use App\Http\Controllers\ProductCategController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SalesController;
+use App\Http\Controllers\UserRequestsController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Middleware\RedirectIfAuthenticated;
 
 
@@ -25,12 +31,13 @@ Route::middleware([RedirectIfAuthenticated::class])->group(function () {
 
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('admin/dashboard', function () {
-        return Inertia::render('admin/Dashboard');
-    })->name('dashboard');
-    Route::get('admin/users', function () {
-        return Inertia::render('admin/Users');
-    })->name('userManager');
+    Route::get('admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('admin/users', [UserController::class, 'index'])->name('userManager');
+    Route::get('admin/product/category', [ProductCategController::class, 'index']);
+    Route::get('admin/products', [ProductController::class, 'index']);
+    Route::get('admin/contacts', [ContactsController::class, 'index']);
+    Route::get('admin/sales', [SalesController::class, 'index']);
+    Route::get('admin/requests', [UserRequestsController::class, 'index']);
 });
 
 require __DIR__.'/settings.php';
