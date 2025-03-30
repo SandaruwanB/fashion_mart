@@ -36,6 +36,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admin/product/category', [ProductCategController::class, 'index']);
     Route::get('admin/products', [ProductController::class, 'index']);
     Route::get('admin/contacts', [ContactsController::class, 'index']);
+    Route::delete('admin/contacts/{id}', [ContactsController::class, 'destroy']);
+
     Route::get('admin/sales', [SalesController::class, 'index']);
     Route::get('admin/requests', [UserRequestsController::class, 'index']);
 });

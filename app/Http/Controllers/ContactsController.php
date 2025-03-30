@@ -12,7 +12,7 @@ class ContactsController extends Controller
      * Display a listing of the resource.
      */
     public function index() {
-        $contactMessages = Contact::orderBy('is_read', 'ASC')->orderBy('created_at', 'DESC')->paginate(15);
+        $contactMessages = Contact::orderBy('is_read', 'ASC')->orderBy('created_at', 'DESC')->paginate(14);
 
         return Inertia::render('admin/Contacts', ['messages' => $contactMessages]);
     }
@@ -74,6 +74,9 @@ class ContactsController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $contact = Contact::findOrFail($id);
+        $contact->delete();
+
+        return redirect()->back()->with('success', 'Message successfully removed');
     }
 }

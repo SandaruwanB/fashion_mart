@@ -4,7 +4,8 @@ import { type BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
 import { defineProps } from 'vue';
 import { router } from '@inertiajs/vue3';
-import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { ChevronLeft, ChevronRight, Trash2, CheckCheck } from 'lucide-vue-next';
+import Swal from 'sweetalert2';
 
 defineProps<{
     messages: {
@@ -36,16 +37,39 @@ const goToPage = (page: number, max_pages: number) => {
         router.get(`/admin/contacts?page=${page}`);
     }
 };
+
+const removeMessage = (id: number) => {
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            router.delete(`/admin/contacts/${id}`);
+
+            Swal.fire({
+                title: "Deleted!",
+                text: "Your file has been deleted.",
+                icon: "success"
+            });
+        }
+    });
+}
+
 </script>
 <template>
     <Head title="Contact messages" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="px-10 w-full mt-10">
+        <div class="px-10 w-full mt-2">
             <div class="flex justify-between">
                 <div></div>
                 <div><span class="font-semibold text-lg">{{ messages.current_page }}</span><span class="text-xl"> / </span><span class="font-semibold text-lg">{{ messages.last_page }}</span></div>
             </div>
-            <table class="table-auto w-full mt-5">
+            <table class="table-auto w-full mt-3">
                 <thead>
                     <tr class="bg-gray-400">
                         <th class="text-center py-2">#</th>
@@ -66,7 +90,8 @@ const goToPage = (page: number, max_pages: number) => {
                         <td class="text-center py-2 cursor-pointer"><p class="bg-green-500 inline-block px-1 rounded-md" v-if="message.is_read">Readed</p><p class="bg-orange-500 inline-block px-1 rounded-md" v-else>Unreaded</p></td>
                         <td class="text-center py-2 cursor-pointer"><p class="bg-green-500 inline-block px-1 rounded-md" v-if="message.is_replied">Replied</p><p class="bg-orange-500 inline-block px-1 rounded-md" v-else>Not replied</p></td>
                         <td class="text-center py-2">
-
+                            <button class="border border-blue-600 px-[2px] py-[2px] rounded-md mr-3 text-blue-600 hover:bg-[rgba(0,0,255,0.2)]"><CheckCheck /></button>
+                            <button @click="removeMessage(message.id)" class="border border-red-600 px-[2px] py-[2px] rounded-md text-red-600 hover:bg-[rgba(255,0,0,0.2)]"><Trash2 /></button>
                         </td>
                     </tr>
                     <tr v-else class="bg-gray-100">
