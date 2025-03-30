@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role_id'
     ];
 
     /**
@@ -32,6 +33,11 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+
+    public function role(){
+        return $this->belongsTo(Roles::class, 'role_id');
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -48,5 +54,9 @@ class User extends Authenticatable
 
     public function sale(){
         return $this->hasMany(Sales::class, 'buyer_id');
+    }
+
+    public function hasRole($roleName){
+        return $this->role && $this->role->name === $roleName;
     }
 }
