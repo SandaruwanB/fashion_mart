@@ -19,12 +19,16 @@ Route::get('/services', function () {
     return Inertia::render('Services');
 })->name('services');
 
-Route::get('dashboard', function () {
-    return Inertia::render('admin/Dashboard');
-})->middleware(['auth', 'role:admin'])->name('dashboard');
-Route::get('users', function () {
-    return Inertia::render('admin/Users');
-})->middleware(['auth', 'role:seller'])->name('userManager');
+
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('dashboard', function () {
+        return Inertia::render('admin/Dashboard');
+    })->name('dashboard');
+    Route::get('users', function () {
+        return Inertia::render('admin/Users');
+    })->name('userManager');
+});
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
