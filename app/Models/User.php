@@ -45,4 +45,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function sale(){
+        return $this->hasMany(Sales::class, 'buyer_id');
+    }
 }
