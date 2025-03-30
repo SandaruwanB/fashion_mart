@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class UserController extends Controller
 {
@@ -11,7 +13,9 @@ class UserController extends Controller
      * Display a listing of the resource.
      */
     public function index(){
-        return Inertia::render('admin/Users');
+        $authUser = Auth::user()->id;
+        $users = User::where('id', '!=', $authUser)->with('role')->orderBy('created_at', 'DESC')->paginate(14);
+        return Inertia::render('admin/Users', ['users' => $users]);
     }
 
     /**
@@ -59,6 +63,9 @@ class UserController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect()->back()->with('success', 'User successfully removed');
     }
 }

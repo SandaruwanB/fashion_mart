@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Roles;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,9 +37,12 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        $sellerRole = Roles::where('name', 'buyer')->first();
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
+            'role_id' => $sellerRole->id,
             'password' => Hash::make($request->password),
         ]);
 
