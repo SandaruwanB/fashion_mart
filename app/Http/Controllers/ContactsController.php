@@ -66,7 +66,13 @@ class ContactsController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $contact = Contact::findOrFail($id);
+        $contact->update([
+            'is_read' => true,
+            'updated_at' => now()
+        ]);
+
+        return redirect()->back()->with('success', 'Contact marked as read.');
     }
 
     /**

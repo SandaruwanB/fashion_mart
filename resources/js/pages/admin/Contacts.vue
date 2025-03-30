@@ -49,17 +49,31 @@ const removeMessage = (id: number) => {
         confirmButtonText: "Yes, delete it!"
     }).then((result) => {
         if (result.isConfirmed) {
-            router.delete(`/admin/contacts/${id}`);
-
-            Swal.fire({
-                title: "Deleted!",
-                text: "Your file has been deleted.",
-                icon: "success"
+            router.delete(`/admin/contacts/${id}`, {
+                onSuccess : ()=>{
+                    Swal.fire({
+                        title: "Deleted!",
+                        text: "Contact message has been deleted.",
+                        icon: "success"
+                    });
+                }
             });
         }
     });
 }
 
+const markAsRead = (id: number)=>{
+    router.put(`/admin/contacts/${id}`, {}, {
+        onSuccess : ()=>{
+            Swal.fire({
+                title: "Success!",
+                text: "Contact has been marked as readed.",
+                icon: "success"
+            });
+        }
+    });
+
+}
 </script>
 <template>
     <Head title="Contact messages" />
@@ -90,7 +104,7 @@ const removeMessage = (id: number) => {
                         <td class="text-center py-2 cursor-pointer"><p class="bg-green-500 inline-block px-1 rounded-md" v-if="message.is_read">Readed</p><p class="bg-orange-500 inline-block px-1 rounded-md" v-else>Unreaded</p></td>
                         <td class="text-center py-2 cursor-pointer"><p class="bg-green-500 inline-block px-1 rounded-md" v-if="message.is_replied">Replied</p><p class="bg-orange-500 inline-block px-1 rounded-md" v-else>Not replied</p></td>
                         <td class="text-center py-2">
-                            <button class="border border-blue-600 px-[2px] py-[2px] rounded-md mr-3 text-blue-600 hover:bg-[rgba(0,0,255,0.2)]"><CheckCheck /></button>
+                            <button v-if="message.is_read == false" @click="markAsRead(message.id)" class="border border-blue-600 px-[2px] py-[2px] rounded-md mr-3 text-blue-600 hover:bg-[rgba(0,0,255,0.2)]"><CheckCheck /></button>
                             <button @click="removeMessage(message.id)" class="border border-red-600 px-[2px] py-[2px] rounded-md text-red-600 hover:bg-[rgba(255,0,0,0.2)]"><Trash2 /></button>
                         </td>
                     </tr>
