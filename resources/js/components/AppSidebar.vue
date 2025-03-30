@@ -4,19 +4,38 @@ import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { Users, Folder, LayoutGrid } from 'lucide-vue-next';
+import { Users, LayoutGrid, ChartBarStacked, ShoppingBasket, PanelTopClose, MessageSquareText, Radio  } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
-        href: '/dashboard',
+        href: '/admin/dashboard',
         icon: LayoutGrid,
-    },
-    {
+    },{
         title : 'Users',
-        href : '/users',
+        href : '/admin/users',
         icon: Users
+    },{
+        title : 'Products',
+        href : '/admin/products',
+        icon : ShoppingBasket
+    },{
+        title : 'Product Categories',
+        href : "/admin/product/category",
+        icon : ChartBarStacked
+    },{
+        title : 'Sales',
+        href : '/admin/sales',
+        icon : PanelTopClose
+    },{
+        title : 'Contact Messages',
+        href : '/admin/contacts',
+        icon : MessageSquareText
+    }, {
+        title : 'User Reqests',
+        href : '/admin/requests',
+        icon : Radio
     }
 ];
 
