@@ -12,7 +12,9 @@ class ContactsController extends Controller
      * Display a listing of the resource.
      */
     public function index() {
-        return Inertia::render('admin/Contacts');
+        $contactMessages = Contact::orderBy('is_read', 'ASC')->orderBy('created_at', 'DESC')->paginate(15);
+
+        return Inertia::render('admin/Contacts', ['messages' => $contactMessages]);
     }
 
     /**

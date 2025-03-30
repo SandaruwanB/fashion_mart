@@ -15,6 +15,8 @@ class Contact extends Model
         'name',
         'email',
         'subject',
-        'message'
+        'message',
+        'is_read',
+        'is_replied'
     ];
 }
