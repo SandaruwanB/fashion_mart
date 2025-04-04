@@ -4,6 +4,7 @@
     import Footer from '@/components/Footer.vue';
     import InputError from '@/components/InputError.vue';
     import Swal from 'sweetalert2';
+    import { LoaderCircle } from 'lucide-vue-next';
 
     const form = useForm({
         name : '',
@@ -128,7 +129,10 @@
                         <InputError :message="form.errors.message" />
                     </div>
                     <div class="col-span-2 flex justify-center mt-3">
-                        <button type="submit" class="bg-[#16a34a] text-white px-6 py-2 tracking-wide text-lg rounded-3xl hover:bg-green-700 transition-all delay-75 ease-in-out">Send Message</button>
+                        <button type="submit" class="bg-[#16a34a] text-white px-6 py-2 tracking-wide text-lg rounded-3xl hover:bg-green-700 transition-all delay-75 ease-in-out">
+                            <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
+                            Send Message
+                        </button>
                     </div>
                 </form>
             </div>
