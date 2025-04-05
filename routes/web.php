@@ -35,9 +35,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('admin/users', [UserController::class, 'index'])->name('userManager');
     Route::delete('admin/users/{id}', [UserController::class, 'destroy']);
-    Route::get('admin/users/view/{id}', [UserController::class, 'show']);
+    Route::get('admin/users/view/{id}', [UserController::class, 'show'])->name('users.view');
+    Route::put('admin/users/view/{id}', [UserController::class, 'update'])->name('users.update');
     Route::get('admin/users/add', [UserController::class, 'create']);
-    Route::post('admin/users/add', [UserController::class, 'store'])->name('storeuser');
+    Route::post('admin/users/add', [UserController::class, 'store'])->name('users.store');
 
     Route::get('admin/product/category', [ProductCategController::class, 'index']);
     Route::get('admin/products', [ProductController::class, 'index']);

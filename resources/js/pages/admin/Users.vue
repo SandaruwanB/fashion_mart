@@ -2,7 +2,7 @@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link, router } from '@inertiajs/vue3';
-import { Trash2, ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { Trash2, ChevronLeft, ChevronRight, Pencil } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -59,6 +59,10 @@ const removeUser = (id: number)=>{
     });
 }
 
+const editUser = (id:number)=>{
+    return router.visit(route('users.view', {id}));
+}
+
 
 </script>
 <template>
@@ -89,6 +93,7 @@ const removeUser = (id: number)=>{
                         <p v-else class="bg-orange-900 text-white px-1 inline rounded-md" >Seller</p>
                     </td>
                     <td class="text-center py-2">
+                        <button @click="editUser(user.id)" class="border border-blue-600 px-[2px] py-[2px] rounded-md mr-3 text-blue-600 hover:bg-[rgba(0,0,255,0.2)]"><Pencil /></button>
                         <button @click="removeUser(user.id)" class="px-[2px] py-[2px] border border-red-600 rounded-md text-red-600 hover:bg-[rgba(255,0,0,0.2)]"><Trash2 /></button>
                     </td>
                 </tr>

@@ -26,7 +26,8 @@ class UserController extends Controller
     public function create()
     {
         $roles = Roles::all();
-        return Inertia::render('admin/forms/User', ['roles' => $roles]);
+        $user = [];
+        return Inertia::render('admin/forms/User', ['roles' => $roles, 'user' => $user]);
     }
 
     /**
@@ -54,7 +55,9 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        return Inertia::render('admin/forms/User');
+        $user = User::findOrFail($id);
+        $roles = Roles::all();
+        return Inertia::render('admin/forms/User', ['roles' => $roles, 'user' => $user]);
     }
 
     /**
