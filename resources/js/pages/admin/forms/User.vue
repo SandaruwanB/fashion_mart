@@ -3,6 +3,7 @@ import { Head, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { LoaderCircle } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
+import { type BreadcrumbItem } from '@/types';
 import InputError from '@/components/InputError.vue';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -24,43 +25,19 @@ defineProps<{
 }>();
 
 const submit = ()=>{
-    form.errors.name = '';
-    form.errors.email = '';
-    form.errors.password = '';
-    form.errors.role = '';
-    let error = false;
-
-    if (form.name == ""){
-        form.errors.name = "This field is required *";
-        error = true;
-    }
-    if (form.email == ""){
-        form.errors.email = "This field is required *";
-        error = true;
-    }
-    if (form.password == ""){
-        form.errors.password = "This field is required";
-        error = true;
-    }
-
-    if (error){
-        return;
-    }
-    form.role = 1;
-
     form.post(route('storeuser'), {
         onSuccess : ()=>{
-            showSuccessMessage();
+            showSuccessMessage("Success", "User account created.");
         }
     });
 }
 
 function showSuccessMessage(title:string, message:string){
     Swal.fire({
-        titleText : "Success",
-        text : "User account created.",
+        titleText : title,
+        text : message,
         icon : "success",
-        confirmButtonText : "Got it!",
+        confirmButtonText : "Ok",
         confirmButtonColor : "#14A34A"
     });
 }
@@ -86,8 +63,11 @@ function showSuccessMessage(title:string, message:string){
                         <InputError :message="form.errors.password" />
                     </div>
                     <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <select v-model="form.role" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" placeholder="Role">
+                        <select v-model="form.role" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md">
                             <option value="">Select role</option>
+                            <option v-for="role in roles" :key="role.id" :value="role.id">
+                                {{ role.name }}
+                            </option>
                         </select>
                         <InputError :message="form.errors.role" />
                     </div>

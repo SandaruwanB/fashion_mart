@@ -35,7 +35,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('admin/users', [UserController::class, 'index'])->name('userManager');
     Route::delete('admin/users/{id}', [UserController::class, 'destroy']);
-    Route::get('admin/users/{id}', [UserController::class, 'show']);
+    Route::get('admin/users/view/{id}', [UserController::class, 'show']);
     Route::get('admin/users/add', [UserController::class, 'create']);
     Route::post('admin/users/add', [UserController::class, 'store'])->name('storeuser');
 
