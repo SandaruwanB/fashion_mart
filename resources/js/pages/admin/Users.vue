@@ -59,6 +59,7 @@ const removeUser = (id: number)=>{
     });
 }
 
+
 </script>
 <template>
     <Head title="Users" />
