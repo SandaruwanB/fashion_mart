@@ -1,6 +1,89 @@
 <script setup lang="ts">
+import { Head, useForm } from '@inertiajs/vue3';
+import AppLayout from '@/layouts/AppLayout.vue';
+import { type BreadcrumbItem } from '@/types';
+import InputError from '@/components/InputError.vue';
+import { LoaderCircle } from 'lucide-vue-next';
+import Swal from 'sweetalert2';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Product category',
+        href: '/admin/product/category',
+    },
+];
+
+const form = useForm({
+    image : null,
+    name : '',
+    type : ''
+});
+
+const props = defineProps<{
+    categ : {
+        image : null,
+        name : '',
+        type : ''
+    }
+}>();
+
+const handleFileChange = (event:any) => {
+    const file = event.target.files[0];
+    form.image = file;
+};
+
+const submit = ()=>{
+    form.post(route('categ.store'),{
+        onSuccess : ()=>{
+            showSuccessMessage("Successfully Created", "Product category succesfully created.");
+        }
+    })
+}
+
+function showSuccessMessage(title:string, message:string){
+    Swal.fire({
+        titleText : title,
+        text : message,
+        icon : "success",
+        confirmButtonText : "Ok",
+        confirmButtonColor : "#14A34A"
+    });
+}
+
+
 </script>
 
 <template>
-
+    <Head title="Users" />
+    <AppLayout :breadcrumbs="breadcrumbs">
+        <div class="px-10 w-full mt-8">
+            <h1 class="text-lg"><span >Add Product Category</span><span></span></h1>
+            <div class="row mt-8">
+                <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
+                        <input @change="handleFileChange" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="file" placeholder="Image">
+                        <InputError :message="form.errors.image" />
+                    </div>
+                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
+                        <input v-model="form.name" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Category name">
+                        <InputError :message="form.errors.name" />
+                    </div>
+                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
+                        <input v-model="form.type" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Category type">
+                        <InputError :message="form.errors.type" />
+                    </div>
+                    <div class="w-full col-span-3">
+                        <button v-if="!props.categ" class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
+                            <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
+                            Create
+                        </button>
+                        <button v-else class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
+                            <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
+                            Update
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </AppLayout>
 </template>

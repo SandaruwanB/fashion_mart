@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use App\Models\ProductCateg;
 use Inertia\Inertia;
 
 class ProductCategController extends Controller
@@ -19,7 +21,8 @@ class ProductCategController extends Controller
      */
     public function create()
     {
-        //
+        $categ = [];
+        return Inertia::render('admin/forms/ProductCategory', ['categ' => $categ]);
     }
 
     /**
@@ -27,7 +30,18 @@ class ProductCategController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'image' => 'required|image|mimes:png,jpg,webp',
+            'name' => 'required',
+            'type' => 'required'
+        ]);
+        $base64img = base64_encode($request->image);
+
+        ProductCateg::create([
+            'image' => $request->image,
+            'name' => $request->name,
+            'type' => $request->type
+        ]);
     }
 
     /**

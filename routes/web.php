@@ -41,7 +41,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('admin/users/add', [UserController::class, 'store'])->name('users.store');
 
     Route::get('admin/product/category', [ProductCategController::class, 'index']);
+    Route::get('admin/product/category/add', [ProductCategController::class, 'create'])->name('categ.create');
+    Route::post('admin/product/category/add', [ProductCategController::class, 'store'])->name('categ.store');
+
     Route::get('admin/products', [ProductController::class, 'index']);
+
 
     Route::get('admin/contacts', [ContactsController::class, 'index']);
     Route::delete('admin/contacts/{id}', [ContactsController::class, 'destroy']);
