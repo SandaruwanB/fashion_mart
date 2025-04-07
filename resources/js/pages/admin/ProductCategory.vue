@@ -57,6 +57,11 @@ const deleteItem = (id:number)=>{
     });
 }
 
+const editCategory = (id:number)=>{
+    return router.visit(route('categ.edit', {id}));
+}
+
+
 </script>
 <template>
     <Head title="Product Category" />
@@ -68,7 +73,7 @@ const deleteItem = (id:number)=>{
             </div>
             <div class="mt-10 w-full">
                 <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
-                    <div v-for="categ in categs.data" :key="categ.id">
+                    <div v-if="categs.data.length > 0" v-for="categ in categs.data" :key="categ.id">
                         <div class="max-w-sm rounded overflow-hidden shadow-lg">
                             <img class="w-full " :src="categ.image" alt="Sunset in the mountains">
                             <div class="px-6 py-4">
@@ -78,8 +83,17 @@ const deleteItem = (id:number)=>{
                                 </p>
                             </div>
                             <div class="flex justify-end px-5 mb-4">
-                                <button class="border border-blue-600 px-[2px] py-[1px] rounded-md text-blue-600 hover:bg-[rgba(0,0,255,0.2)]" ><Pencil width="18" /></button>
+                                <button @click="editCategory(categ.id)" class="border border-blue-600 px-[2px] py-[1px] rounded-md text-blue-600 hover:bg-[rgba(0,0,255,0.2)]" ><Pencil width="18" /></button>
                                 <button @click="deleteItem(categ.id)" class="ml-[4px] px-[2px] py-[1px] border border-red-600 rounded-md text-red-600 hover:bg-[rgba(255,0,0,0.2)]"><Trash2 width="18" /></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else>
+                        <div class="max-w-sm rounded overflow-hidden shadow-lg">
+                            <div class="bg-gray-200 flex justify-center items-center px-14 py-14">
+                                <div class="text-center">
+                                    <span>No categories to show</span>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -5,6 +5,7 @@ import { type BreadcrumbItem } from '@/types';
 import InputError from '@/components/InputError.vue';
 import { LoaderCircle } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
+import { computed, onMounted } from 'vue';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -21,11 +22,18 @@ const form = useForm({
 
 const props = defineProps<{
     categ : {
+        id : '',
         image : '',
         name : '',
         type : ''
     }
 }>();
+
+onMounted(()=>{
+    form.name = props.categ?.name || '';
+    form.image = props.categ?.image || '';
+    form.type = props.categ?.type || '';
+});
 
 const handleFileChange = (event:any) => {
     const file = event.target.files[0];
@@ -38,12 +46,32 @@ const handleFileChange = (event:any) => {
     }
 };
 
+const isEdit = computed(()=>!!props.categ.id);
+
 const submit = ()=>{
+    if (isEdit.value){
+        update();
+    }else{
+        create();
+    }
+}
+
+const update = ()=>{
+    console.log("called1");
+    form.put(route('categ.update', {id : props.categ.id}), {
+        onSuccess : ()=>{
+            showSuccessMessage("Successfully Updated", "Product category succesfully update.")
+        }
+    });
+}
+
+const create = ()=>{
+    console.log("called 2")
     form.post(route('categ.store'),{
         onSuccess : ()=>{
             showSuccessMessage("Successfully Created", "Product category succesfully created.");
         }
-    })
+    });
 }
 
 function showSuccessMessage(title:string, message:string){
@@ -63,9 +91,12 @@ function showSuccessMessage(title:string, message:string){
     <Head title="Users" />
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="px-10 w-full mt-8">
-            <h1 class="text-lg"><span >Add Product Category</span><span></span></h1>
+            <h1 class="text-lg"><span v-if="!categ.name">Add Product Category</span><span v-else>{{ categ.name }}</span></h1>
             <div class="row mt-8">
                 <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div v-if="form.image" class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
+                        <img :src="form.image" alt="image">
+                    </div>
                     <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
                         <input @change="handleFileChange" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="file" placeholder="Image">
                         <InputError :message="form.errors.image" />

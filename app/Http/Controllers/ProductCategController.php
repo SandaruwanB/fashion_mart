@@ -49,7 +49,8 @@ class ProductCategController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $categ = ProductCateg::findOrFail($id);
+        return Inertia::render('admin/forms/ProductCategory', ['categ' => $categ]);
     }
 
     /**
@@ -65,7 +66,12 @@ class ProductCategController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $categ = ProductCateg::findOrFail($id);
+        $categ->update([
+            'image' => $request->image,
+            'name' => $request->name,
+            'type' => $request->type
+        ]);
     }
 
     /**

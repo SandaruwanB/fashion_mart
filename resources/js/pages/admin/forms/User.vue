@@ -40,9 +40,11 @@ onMounted(()=>{
 const isEdit = computed(()=>!!props.user);
 
 const submit = ()=>{
-    if (isEdit.value)
+    if (isEdit.value){
         update();
-    create();
+    } else {
+        create();
+    }
 }
 
 const create = ()=>{

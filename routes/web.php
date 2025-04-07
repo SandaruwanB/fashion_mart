@@ -44,6 +44,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admin/product/category/add', [ProductCategController::class, 'create'])->name('categ.create');
     Route::post('admin/product/category/add', [ProductCategController::class, 'store'])->name('categ.store');
     Route::delete('admin/product/category/{id}', [ProductCategController::class, 'destroy']);
+    Route::get('admin/product/category/view/{id}', [ProductCategController::class, 'show'])->name('categ.edit');
+    Route::put('admin/product/category/view/{id}', [ProductCategController::class, 'update'])->name('categ.update');
 
     Route::get('admin/products', [ProductController::class, 'index']);
 
