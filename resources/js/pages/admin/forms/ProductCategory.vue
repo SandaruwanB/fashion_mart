@@ -14,14 +14,14 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const form = useForm({
-    image : null,
+    image : '',
     name : '',
     type : ''
 });
 
 const props = defineProps<{
     categ : {
-        image : null,
+        image : '',
         name : '',
         type : ''
     }
@@ -29,7 +29,13 @@ const props = defineProps<{
 
 const handleFileChange = (event:any) => {
     const file = event.target.files[0];
-    form.image = file;
+
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+
+    reader.onload = ()=>{
+        form.image = reader.result as string
+    }
 };
 
 const submit = ()=>{
@@ -73,7 +79,7 @@ function showSuccessMessage(title:string, message:string){
                         <InputError :message="form.errors.type" />
                     </div>
                     <div class="w-full col-span-3">
-                        <button v-if="!props.categ" class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
+                        <button v-if="!props.categ.name" class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
                             <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
                             Create
                         </button>

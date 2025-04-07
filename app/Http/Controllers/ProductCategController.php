@@ -13,7 +13,8 @@ class ProductCategController extends Controller
      * Display a listing of the resource.
      */
     public function index(){
-        return Inertia::render('admin/ProductCategory');
+        $categories = ProductCateg::orderBy('created_at', 'DESC')->paginate(12);
+        return Inertia::render('admin/ProductCategory', ['categs' => $categories]);
     }
 
     /**
@@ -31,11 +32,10 @@ class ProductCategController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'image' => 'required|image|mimes:png,jpg,webp',
+            'image' => 'required|string',
             'name' => 'required',
             'type' => 'required'
         ]);
-        $base64img = base64_encode($request->image);
 
         ProductCateg::create([
             'image' => $request->image,
@@ -73,6 +73,7 @@ class ProductCategController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $categ = ProductCateg::findOrFail($id);
+        $categ->delete();
     }
 }
