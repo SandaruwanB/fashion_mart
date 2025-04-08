@@ -17,11 +17,11 @@ const images = ref<string[]>([
 </script>
 
 <template>
-    <div class="mt-16 relative hidden md:inline-block md:mb-10">
+    <div class="mt-10 relative hidden md:inline-block md:mb-10">
         <Carousel class="bg-rgba(0,0,0,0.4)" height="600" v-bind="mainCarouselConf">
             <Slide v-for="(slide,index) in images" :key="index">
                 <span class="absolute text-white font-bold text-4xl">Hello</span>
-                <img :src="slide" class="w-full bg-cover" alt="img">
+                <img :src="slide" class="w-full object-cover" alt="img">
             </Slide>
             <template #addons>
                 <Navigation >
@@ -44,7 +44,7 @@ const images = ref<string[]>([
         <Carousel class="bg-rgba(0,0,0,0.4)" height="300" v-bind="mainCarouselConf">
             <Slide v-for="(slide,index) in images" :key="index">
                 <span class="absolute text-white font-bold text-4xl">Hello</span>
-                <img :src="slide" class="w-full bg-cover" alt="img">
+                <img :src="slide" class="w-full object-cover" alt="img">
             </Slide>
             <template #addons>
                 <Navigation >
