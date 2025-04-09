@@ -19,7 +19,7 @@ class Product extends Model
         'sold_qty',
         'rating',
         'colors',
-        'image',
+        'images',
         'categ_id'
     ];
 

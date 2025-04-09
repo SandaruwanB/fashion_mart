@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.vue';
 import Footer from '@/components/Footer.vue';
 import Slider from '@/components/Slider.vue';
 import ItemsSlider from '@/components/ItemsSlider.vue';
+import TestimonialSlider from '@/components/TestimonialSlider.vue';
 </script>
 
 <template>
@@ -83,7 +84,7 @@ import ItemsSlider from '@/components/ItemsSlider.vue';
                     <span class="text-gray-700">We're proud to have a growing community of happy customers. Here's what they're saying about their experience with us — from the quality of our clothing to the ease of shopping and customer service.</span>
                 </div>
             </div>
-            <ItemsSlider />
+            <TestimonialSlider />
         </div>
     </div>
     <Footer />

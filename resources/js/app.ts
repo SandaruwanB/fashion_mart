@@ -10,9 +10,9 @@ import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
 import { initializeTheme } from './composables/useAppearance';
 import { OhVueIcon, addIcons } from "oh-vue-icons";
-import { FaRegularCopyright, FaTwitter, FaFacebookF, FaInstagram, FaLinkedinIn, RiMapPinLine, MdEmailOutlined, MdCallOutlined, RiFileCopy2Fill, MdDirectionsrunSharp, MdAlarmSharp } from "oh-vue-icons/icons";
+import { FaRegularCopyright, FaTwitter, FaFacebookF, FaInstagram, FaLinkedinIn, RiMapPinLine, MdEmailOutlined, MdCallOutlined, RiFileCopy2Fill, MdDirectionsrunSharp, MdAlarmSharp, FaStar } from "oh-vue-icons/icons";
 
-addIcons(FaRegularCopyright, FaTwitter, FaFacebookF, FaInstagram, FaLinkedinIn, RiMapPinLine, MdEmailOutlined, MdCallOutlined, RiFileCopy2Fill, MdDirectionsrunSharp, MdAlarmSharp);
+addIcons(FaRegularCopyright, FaTwitter, FaFacebookF, FaInstagram, FaLinkedinIn, RiMapPinLine, MdEmailOutlined, MdCallOutlined, RiFileCopy2Fill, MdDirectionsrunSharp, MdAlarmSharp, FaStar);
 
 declare module 'vite/client' {
     interface ImportMetaEnv {
