@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel';
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { reactive } from 'vue';
 
 
 defineProps<{
@@ -11,16 +12,16 @@ defineProps<{
         is_active : boolean
     }>
 }>();
-const mainCarouselConf = {
+const mainCarouselConf = reactive({
     itemsToShow: 1,
     wrapAround: true,
     autoplay: 3500,
-}
+});
 </script>
 
 <template>
-    <div class="mt-10 relative hidden md:inline-block md:mb-10">
-        <Carousel class="bg-rgba(0,0,0,0.4)" height="600" v-bind="mainCarouselConf">
+    <div class="mt-10 relative w-full hidden md:inline-block md:mb-10">
+        <Carousel height="600" v-bind="mainCarouselConf">
             <Slide v-for="(slide,index) in slides" :key="index">
                 <div class=" absolute z-50 w-full h-full flex justify-center items-center flex-col text-center">
                     <span class="text-white font-bold text-5xl px-4">{{ slide.heading }}</span>
@@ -47,8 +48,8 @@ const mainCarouselConf = {
             </template>
         </Carousel>
     </div>
-    <div class="mt-12 relative inline-block md:hidden md:mb-10">
-        <Carousel class="bg-rgba(0,0,0,0.4)" height="300" v-bind="mainCarouselConf">
+    <div class="mt-12 relative w-full inline-block md:hidden md:mb-10">
+        <Carousel height="300" v-bind="mainCarouselConf">
             <Slide v-for="(slide,index) in slides" :key="index">
                 <div class=" absolute z-50 w-full h-full flex justify-center items-center flex-col text-center">
                     <span class="text-white font-bold text-2xl px-4">{{ slide.heading }}</span>
