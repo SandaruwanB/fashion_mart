@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { Input } from '@/components/ui/input';
-import { Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm, usePage } from '@inertiajs/vue3';
+import { type SharedData, type User } from '@/types';
 import { ref } from 'vue';
 
 const searchInput = ref<HTMLInputElement | null>(null);
+const page = usePage<SharedData>();
+const user = page.props.auth.user as User;
 
 const form = useForm({
     search_string: '',
@@ -46,7 +49,7 @@ const links = [
                     <div class="ml-5 text-lg" v-for="link in links">
                         <div class="flex">
                             <Link class="text-[#dedede] hover:text-white" :href="route(link.url)">{{ link.name }}</Link>
-                            <div class="ml-2 font-semibold text-green-500">| | |</div>
+                            <div class="ml-2 font-semibold text-green-500 hidden lg:inline-block">| | |</div>
                         </div>
                     </div>
                 </div>

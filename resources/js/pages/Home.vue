@@ -75,9 +75,9 @@ import TestimonialSlider from '@/components/TestimonialSlider.vue';
             </div>
         </div>
     </div>
-    <div class="mb-20 w-full">
-        <div class="container mx-auto py-10">
-            <div class="flex items-center flex-col">
+    <div class="mb-20 w-full overflow-hidden">
+        <div class="container mx-auto py-10 overflow-hidden">
+            <div class="flex items-center flex-col overflow-hidden">
                 <h1 class="text-gray-700 text-2xl md:text-3xl font-semibold tracking-wide">What Our Clients Say</h1>
                 <div class="w-16 py-[2px] mt-1 bg-green-400"></div>
                 <div class="text-center mt-3">

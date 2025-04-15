@@ -23,10 +23,10 @@ const images = ref<string[]>([
 ]);
 </script>
 <template>
-    <div class="mt-10 relative hidden md:inline-block md:mb-10">
-        <Carousel class="bg-rgba(0,0,0,0.4)" v-bind="mainCarouselConfMd">
+    <div class="mt-10 relative hidden md:inline-block md:mb-10 overflow-hidden">
+        <Carousel class="bg-rgba(0,0,0,0.4) overflow-hidden" v-bind="mainCarouselConfMd">
             <Slide v-for="(slide,index) in images" :key="index">
-                <div class="px-5 text-left bg-transparent">
+                <div class="px-5 text-left bg-transparent overflow-hidden">
                     <div class="flex justify-center">
                         <img :src="slide" alt="Product Image" class="w-20 h-20 mt-4 object-cover mb-4 rounded-full">
                     </div>
@@ -43,8 +43,8 @@ const images = ref<string[]>([
             </Slide>
         </Carousel>
     </div>
-    <div class="mt-10 relative inline-block md:hidden mb-10">
-        <Carousel class="bg-rgba(0,0,0,0.4)" v-bind="mainCarouselConfSm">
+    <div class="mt-10 relative inline-block md:hidden mb-10 overflow-hidden">
+        <Carousel class="bg-rgba(0,0,0,0.4) overflow-hidden" v-bind="mainCarouselConfSm">
             <Slide v-for="(slide,index) in images" :key="index">
                 <div class="px-5 text-left bg-transparent">
                     <div class="flex justify-center">

@@ -17,6 +17,7 @@
     <Head title="Products" />
     <Navbar />
     <div class="w-full h-screen">
+
     </div>
     <Footer />
 </template>
