@@ -4,7 +4,7 @@ import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { Users, LayoutGrid, ChartBarStacked, ShoppingBasket, PanelTopClose, MessageSquareText, Radio  } from 'lucide-vue-next';
+import { Users, LayoutGrid, ChartBarStacked, ShoppingBasket, PanelTopClose, MessageSquareText, Radio, Images, Lightbulb  } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const mainNavItems: NavItem[] = [
@@ -12,6 +12,10 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: '/admin/dashboard',
         icon: LayoutGrid,
+    },{
+        title : 'Home Slider',
+        href : '/admin/slider',
+        icon : Images
     },{
         title : 'Users',
         href : '/admin/users',
@@ -28,6 +32,10 @@ const mainNavItems: NavItem[] = [
         title : 'Sales',
         href : '/admin/sales',
         icon : PanelTopClose
+    },{
+        title : 'Testimonials',
+        href : '/admin/testimonials',
+        icon : Lightbulb
     },{
         title : 'Contact Messages',
         href : '/admin/contacts',

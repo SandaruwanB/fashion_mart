@@ -2,7 +2,6 @@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
-import { defineProps } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { ChevronLeft, ChevronRight, Trash2, CheckCheck } from 'lucide-vue-next';
 import Swal from 'sweetalert2';

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Testimonials;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class TestimonialsController extends Controller
 {
@@ -12,7 +13,7 @@ class TestimonialsController extends Controller
      */
     public function index()
     {
-        //
+        return Inertia::render('admin/Testimonials');
     }
 
     /**

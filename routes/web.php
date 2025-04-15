@@ -10,6 +10,8 @@ use App\Http\Controllers\UserRequestsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DashboardSlideController;
+use App\Http\Controllers\TestimonialsController;
 use App\Http\Middleware\RedirectIfAuthenticated;
 
 
@@ -55,6 +57,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('admin/sales', [SalesController::class, 'index']);
     Route::get('admin/requests', [UserRequestsController::class, 'index']);
+
+    Route::get('admin/slider', [DashboardSlideController::class, 'index']);
+
+    Route::get('admin/testimonials', [TestimonialsController::class, 'index']);
 });
 
 require __DIR__.'/settings.php';
