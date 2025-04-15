@@ -9,13 +9,12 @@ use App\Http\Controllers\SalesController;
 use App\Http\Controllers\UserRequestsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Middleware\RedirectIfAuthenticated;
 
 
 Route::middleware([RedirectIfAuthenticated::class])->group(function () {
-    Route::get('/', function () {
-        return Inertia::render('Home');
-    })->name('home');
+    Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/about', function () {
         return Inertia::render('About');
     })->name('about');

@@ -1,27 +1,35 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel';
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
+
+defineProps<{
+    slides : Array<{
+        image : string,
+        heading : string,
+        sub_title : string,
+        is_active : boolean
+    }>
+}>();
 const mainCarouselConf = {
     itemsToShow: 1,
     wrapAround: true,
     autoplay: 3500,
 }
-
-const images = ref<string[]>([
-  'https://picsum.photos/id/237/1024/800',
-  'https://picsum.photos/id/238/1024/800',
-  'https://picsum.photos/id/239/1024/800'
-])
 </script>
 
 <template>
     <div class="mt-10 relative hidden md:inline-block md:mb-10">
         <Carousel class="bg-rgba(0,0,0,0.4)" height="600" v-bind="mainCarouselConf">
-            <Slide v-for="(slide,index) in images" :key="index">
-                <span class="absolute text-white font-bold text-4xl">Hello</span>
-                <img :src="slide" class="w-full object-cover" alt="img">
+            <Slide v-for="(slide,index) in slides" :key="index">
+                <div class=" absolute z-50 w-full h-full flex justify-center items-center flex-col text-center">
+                    <span class="text-white font-bold text-5xl px-4">{{ slide.heading }}</span>
+                    <span class="text-white mt-5 text-lg tracking-wide px-4">{{ slide.sub_title }}</span>
+                    <div class="mt-10">
+                        <button class="px-8 py-2 bg-white border-2 border-white rounded-sm text-lg text-black font-bold tracking-wide hover:text-white hover:bg-transparent">Get Started</button>
+                    </div>
+                </div>
+                <img :src="slide.image" class="w-full h-full object-cover brightness-50" alt="img">
             </Slide>
             <template #addons>
                 <Navigation >
@@ -36,15 +44,20 @@ const images = ref<string[]>([
                         </button>
                     </template>
                 </Navigation >
-                <Pagination />
             </template>
         </Carousel>
     </div>
     <div class="mt-12 relative inline-block md:hidden md:mb-10">
         <Carousel class="bg-rgba(0,0,0,0.4)" height="300" v-bind="mainCarouselConf">
-            <Slide v-for="(slide,index) in images" :key="index">
-                <span class="absolute text-white font-bold text-4xl">Hello</span>
-                <img :src="slide" class="w-full object-cover" alt="img">
+            <Slide v-for="(slide,index) in slides" :key="index">
+                <div class=" absolute z-50 w-full h-full flex justify-center items-center flex-col text-center">
+                    <span class="text-white font-bold text-2xl px-4">{{ slide.heading }}</span>
+                    <span class="text-white mt-5 text-md px-4">{{ slide.sub_title }}</span>
+                    <div class="mt-10">
+                        <button class="px-4 py-1 bg-white border-2 border-white rounded-sm text-lg text-black font-bold tracking-wide hover:text-white hover:bg-transparent">Get Started</button>
+                    </div>
+                </div>
+                <img :src="slide.image" class="w-full h-full object-cover brightness-50" alt="img">
             </Slide>
             <template #addons>
                 <Navigation >
@@ -64,18 +77,3 @@ const images = ref<string[]>([
         </Carousel>
     </div>
 </template>
-
-<style scoped>
-    ::v-deep(.carousel__pagination-button) {
-        background-color: #ccc;
-        width: 10px;
-        height: 10px;
-        border-radius: 9999px;
-        margin: 0 4px;
-    }
-
-    ::v-deep(.carousel__pagination-button--active) {
-        background-color: #facc15 !important;
-        transform: scale(1.3);
-    }
-</style>

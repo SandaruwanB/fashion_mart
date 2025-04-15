@@ -14,6 +14,5 @@ const breadcrumbs: BreadcrumbItem[] = [
 <template>
     <Head title="Products" />
     <AppLayout :breadcrumbs="breadcrumbs">
-
     </AppLayout>
 </template>

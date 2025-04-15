@@ -5,12 +5,22 @@ import Footer from '@/components/Footer.vue';
 import Slider from '@/components/Slider.vue';
 import ItemsSlider from '@/components/ItemsSlider.vue';
 import TestimonialSlider from '@/components/TestimonialSlider.vue';
+
+
+defineProps<{
+    slides : Array<{
+        image : string,
+        heading : string,
+        sub_title : string,
+        is_active : boolean
+    }>
+}>();
 </script>
 
 <template>
     <Head title="Welcome" />
     <Navbar />
-    <Slider />
+    <Slider :slides="slides" />
     <div class="container mx-auto mb-20 px-3 md:px-0">
         <div class="flex items-center flex-col">
             <h1 class="text-gray-700 text-2xl md:text-3xl font-semibold tracking-wide">Why Shop With Us</h1>
