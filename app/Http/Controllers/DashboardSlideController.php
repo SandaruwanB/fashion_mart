@@ -45,9 +45,10 @@ class DashboardSlideController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(DashboardSlide $dashboardSlide)
+    public function show(string $id)
     {
-        //
+        $slide = DashboardSlide::findOrFail($id);
+        return Inertia::render('admin/forms/Slider', ['slide' => $slide]);
     }
 
     /**
@@ -61,16 +62,23 @@ class DashboardSlideController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, DashboardSlide $dashboardSlide)
+    public function update(Request $request, string $id)
     {
-        //
+        $slide = DashboardSlide::findOrFail($id);
+        $slide->update([
+            'image' => $request->image,
+            'heading' => $request->heading,
+            'sub_title' => $request->sub_title
+        ]);
     }
+
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(DashboardSlide $dashboardSlide)
+    public function destroy(string $id)
     {
-        //
+        $slide = DashboardSlide::findOrFail($id);
+        $slide->delete();
     }
 }

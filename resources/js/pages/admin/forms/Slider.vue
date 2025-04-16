@@ -20,7 +20,7 @@ const form = useForm({
     sub_title : ""
 });
 
-defineProps<{
+const props = defineProps<{
     slide : {
         id : number,
         image : string,
@@ -30,14 +30,34 @@ defineProps<{
     }
 }>();
 
+onMounted(()=>{
+    form.image = props.slide?.image;
+    form.heading = props.slide?.heading;
+    form.sub_title = props.slide?.sub_title;
+})
+
+const isEdit = computed(()=>!!props.slide);
+
 const submit = ()=>{
-    store();
+    if (isEdit.value){
+        update();
+    } else {
+        store();
+    }
 }
 
 const store = ()=>{
     form.post(route('slider.store'), {
         onSuccess : ()=>{
-            console.log("creatd");
+            showSuccessMessage("Success", "Slide item created");
+        }
+    });
+}
+
+const update = ()=>{
+    form.put(route('slider.update', {id : props.slide.id}), {
+        onSuccess : ()=>{
+            showSuccessMessage("Updated", "Slide item successfully updated.");
         }
     });
 }
@@ -52,6 +72,16 @@ const handleFileChange = (event:any) => {
         form.image = reader.result as string
     }
 };
+
+function showSuccessMessage(title:string, message:string){
+    Swal.fire({
+        titleText : title,
+        text : message,
+        icon : "success",
+        confirmButtonText : "Ok",
+        confirmButtonColor : "#14A34A"
+    });
+}
 </script>
 
 <template>

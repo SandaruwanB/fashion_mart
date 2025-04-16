@@ -61,6 +61,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admin/slider', [DashboardSlideController::class, 'index']);
     Route::get('admin/slider/add', [DashboardSlideController::class, 'create']);
     Route::post('admin/slider/add', [DashboardSlideController::class, 'store'])->name('slider.store');
+    Route::get('admin/slider/view/{id}', [DashboardSlideController::class, 'show'])->name('slider.view');
+    Route::put('admin/slider/view/{id}', [DashboardSlideController::class, 'update'])->name('slider.update');
+    Route::delete('admin/slider/{id}', [DashboardSlideController::class, 'destroy'])->name('slider.delete');
 
     Route::get('admin/testimonials', [TestimonialsController::class, 'index']);
 });
