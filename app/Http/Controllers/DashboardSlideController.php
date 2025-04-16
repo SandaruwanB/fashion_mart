@@ -12,7 +12,8 @@ class DashboardSlideController extends Controller
      */
     public function index()
     {
-        return Inertia::render('admin/Slider');
+        $slides = DashboardSlide::all();
+        return Inertia::render('admin/Slider', ['slides' => $slides]);
     }
 
     /**
