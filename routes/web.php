@@ -59,6 +59,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admin/requests', [UserRequestsController::class, 'index']);
 
     Route::get('admin/slider', [DashboardSlideController::class, 'index']);
+    Route::get('admin/slider/add', [DashboardSlideController::class, 'create']);
+    Route::post('admin/slider/add', [DashboardSlideController::class, 'store'])->name('slider.store');
 
     Route::get('admin/testimonials', [TestimonialsController::class, 'index']);
 });

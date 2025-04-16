@@ -66,7 +66,6 @@ const update = ()=>{
 }
 
 const create = ()=>{
-    console.log("called 2")
     form.post(route('categ.store'),{
         onSuccess : ()=>{
             showSuccessMessage("Successfully Created", "Product category succesfully created.");

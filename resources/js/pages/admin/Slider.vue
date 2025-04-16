@@ -25,7 +25,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="px-10 w-full mt-10">
             <div class="flex justify-between">
-                <div><Link href="/admin/users/add" class="bg-green-700 text-white px-3 py-2 rounded-md hover:bg-green-800">Create</Link></div>
+                <div><Link href="/admin/slider/add" class="bg-green-700 text-white px-3 py-2 rounded-md hover:bg-green-800">Create</Link></div>
                 <div></div>
             </div>
             <table class="table-auto w-full mt-3">

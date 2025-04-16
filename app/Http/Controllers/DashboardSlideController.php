@@ -21,7 +21,7 @@ class DashboardSlideController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('admin/forms/Slider');
     }
 
     /**
@@ -29,7 +29,17 @@ class DashboardSlideController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'image' => 'required',
+            'heading' => 'required',
+            'sub_title' => 'required'
+        ]);
+
+        DashboardSlide::create([
+            'image' => $request->image,
+            'heading' => $request->heading,
+            'sub_title' => $request->sub_title
+        ]);
     }
 
     /**
