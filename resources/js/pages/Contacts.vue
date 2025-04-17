@@ -3,6 +3,7 @@
     import Navbar from '@/components/Navbar.vue';
     import Footer from '@/components/Footer.vue';
     import InputError from '@/components/InputError.vue';
+    import MapTracker from '@/components/MapTracker.vue';
     import Swal from 'sweetalert2';
     import { LoaderCircle } from 'lucide-vue-next';
 
@@ -79,6 +80,14 @@
         <div class="container mx-auto">
             <h1 class="text-gray-800 font-bold text-[2rem] mb-2">Contact Us</h1>
             <div class="w-full h-[3px] px-2 bg-green-600"></div>
+            <div class="mt-3">
+                <p class="text-lg text-gray-500 tracking-wide px-5">
+                    Have a question or need help? We're here for you. Whether it's about our products, your order, or anything else — feel free to reach out. We're always happy to assist!
+                </p>
+            </div>
+        </div>
+        <div class="container mx-auto mt-20">
+            <MapTracker />
         </div>
         <div class="container mx-auto grid grid-cols-1 gap-5 mt-20 md:grid-cols-3 text-start">
             <div>

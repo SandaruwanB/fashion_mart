@@ -1,6 +1,7 @@
 import '../css/app.css';
 import 'sweetalert2/dist/sweetalert2.min.css';
-import 'vue3-carousel/carousel.css'
+import 'vue3-carousel/carousel.css';
+import 'leaflet/dist/leaflet.css';
 
 import VueSweetalert2 from 'vue-sweetalert2';
 import { createInertiaApp } from '@inertiajs/vue3';
