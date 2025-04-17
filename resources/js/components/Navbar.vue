@@ -7,6 +7,7 @@ import { ref } from 'vue';
 const searchInput = ref<HTMLInputElement | null>(null);
 const page = usePage<SharedData>();
 const user = page.props.auth.user as User;
+console.log(user);
 
 const form = useForm({
     search_string: '',
@@ -20,22 +21,27 @@ const links = [
     {
         name: 'Home',
         url: 'home',
+        show: true,
     },
     {
         name: 'Products',
         url: 'products',
+        show: true,
     },
     {
         name: 'Services',
         url: 'services',
+        show: true
     },
     {
         name: 'About',
         url: 'about',
+        show: true,
     },
     {
         name: 'Contact',
         url: 'contact',
+        show: user ? false : true,
     },
 ];
 </script>
@@ -47,7 +53,7 @@ const links = [
                 <div class="hidden text-xl font-extrabold uppercase tracking-wider text-white lg:inline">Fashion Mart</div>
                 <div class="ml-10 flex">
                     <div class="ml-5 text-lg" v-for="link in links">
-                        <div class="flex">
+                        <div class="flex" v-if="link.show">
                             <Link class="text-[#dedede] hover:text-white" :href="route(link.url)">{{ link.name }}</Link>
                             <div class="ml-2 font-semibold text-green-500 hidden lg:inline-block">| | |</div>
                         </div>
@@ -72,11 +78,17 @@ const links = [
                     </button>
                 </form>
                 <Link
+                    v-if="!user"
                     :href="route('login')"
                     class="rounded-2xl bg-green-600 px-5 py-[7px] font-semibold uppercase tracking-wide text-white transition-all delay-100 ease-in-out hover:bg-green-700"
                 >
                     Login</Link
                 >
+                <div v-else class="flex justify-center items-center">
+                    <div class="bg-white p-2 rounded-full">
+                        {{ user.name }}
+                    </div>
+                </div>
             </div>
         </div>
     </div>

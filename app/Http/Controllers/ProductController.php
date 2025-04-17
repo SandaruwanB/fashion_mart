@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use App\Models\ProductCateg;
 
 class ProductController extends Controller
 {
@@ -14,6 +15,10 @@ class ProductController extends Controller
         return Inertia::render('admin/Products');
     }
 
+    public function indexUser(){
+        $categs = ProductCateg::all();
+        return Inertia::render('Products', ['categs' => $categs]);
+    }
     /**
      * Show the form for creating a new resource.
      */

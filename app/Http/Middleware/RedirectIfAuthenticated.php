@@ -22,6 +22,8 @@ class RedirectIfAuthenticated
 
             if ($request->is('admin/dashboard') && $user->role->name === 'admin') {
                 return $next($request);
+            } else{
+                return $next($request);
             }
 
             switch ($user->role->name) {

@@ -22,14 +22,11 @@ Route::middleware([RedirectIfAuthenticated::class])->group(function () {
     })->name('about');
     Route::get('/contact', [ContactsController::class, 'create'])->name('contact');
     Route::post('/contact', [ContactsController::class, 'store'])->name('storecontact');
-    Route::get('/products', function () {
-        return Inertia::render('Products');
-    })->name('products');
+    Route::get('/products', [ProductController::class, 'indexUser'])->name('products');
     Route::get('/services', function () {
         return Inertia::render('Services');
     })->name('services');
 });
-
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
