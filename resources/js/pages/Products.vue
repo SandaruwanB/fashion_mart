@@ -28,7 +28,7 @@
         <div class="w-full overflow-hidden">
             <CategorySlide :categs="categs" />
         </div>
-        <div class="grid grid-cols-5 gap-4">
+        <div class="grid grid-cols-5 gap-4 mt-5">
             <div class="text-center">
                 <div class="border border-gray-300 rounded-sm">
                     <h1 class="text-lg text-gray-500 font-semibold mt-2">Filters</h1>
@@ -77,8 +77,9 @@
                             </div>
                             <p class="text-gray-500">{{ categ.type }}</p>
                         </div>
-                        <div class="mt-1">
+                        <div class="mt-1 flex justify-between">
                             <p class="text-gray-500"><span class="text-blue-800 font-bold">20</span> Items Sold</p>
+                            <p class="text-gray-500"><span class="text-red-800 font-bold">2</span> Items Left</p>
                         </div>
                     </div>
                     <div v-else class="col-span-5">
