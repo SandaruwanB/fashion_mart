@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\ProductCateg;
+use App\Models\Product;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -22,6 +24,12 @@ class ProductController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    public function getUsersProducts(){
+        $user = Auth::user()->id;
+        $products = Product::where('seller_id', '=', $user)->orderBy('created_at', 'DESC')->paginate(20);
+        return Inertia::render('user/Products', ['products' => $products]);
+    }
+
     public function create()
     {
         //

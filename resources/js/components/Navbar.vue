@@ -26,19 +26,19 @@ const changeDropdownState = () => {
 const dropdownItems = [
     {
         name : "My products",
-        url : "/products",
-        visible : false
+        url : "seller.products",
+        visible : true
     },{
         name : "My sales",
-        url : "/sales",
+        url : "seller.products",
         visible : true,
     },{
         name : "My purchases",
-        url : '/purchases',
+        url : 'seller.products',
         visible : true
     },{
         name : "Settings",
-        url : "/settings",
+        url : "seller.products",
         visible : true
     },
 ]
@@ -126,7 +126,7 @@ const links = [
                             </div>
                         </div>
                         <div v-for="dropdown in dropdownItems" v-bind:key="dropdown.name" class="relative">
-                            <Link v-if="dropdown.visible" :href="route('login')" class="block px-4 py-1 text-sm text-gray-700 hover:bg-gray-200 overflow-hidden">{{ dropdown.name }}</Link>
+                            <Link v-if="dropdown.visible" :href="route(dropdown.url)" class="block px-4 py-1 text-sm text-gray-700 hover:bg-gray-200 overflow-hidden">{{ dropdown.name }}</Link>
                         </div>
                         <form method="POST" action="#" role="none">
                             <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700" role="menuitem" tabindex="-1" id="menu-item-3">Sign out</button>

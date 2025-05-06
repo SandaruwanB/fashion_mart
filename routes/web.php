@@ -28,6 +28,10 @@ Route::middleware([RedirectIfAuthenticated::class])->group(function () {
     })->name('services');
 });
 
+Route::middleware(['auth', 'role:seller'])->group(function (){
+    Route::get('user/sell/products', [ProductController::class, 'getUsersProducts'])->name('seller.products');
+});
+
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('admin/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
