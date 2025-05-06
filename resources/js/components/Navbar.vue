@@ -99,38 +99,44 @@ const links = [
                         Search
                     </button>
                 </form>
-                <Link class="mr-5 bg-transparent text-white border border-gray-300 px-[7px] py-[7px] rounded-md hover:border-blue-400 hover:text-blue-400" v-if="user" :href="route('login')">
-                    <span><ShoppingCart :size="15" /></span>
-                </Link>
-                <Link
-                    v-if="!user"
-                    :href="route('login')"
-                    class="rounded-2xl bg-green-600 px-5 py-[7px] font-semibold uppercase tracking-wide text-white transition-all delay-100 ease-in-out hover:bg-green-700"
-                >
-                    Login</Link
-                >
-                <div v-else class="flex justify-center items-center relative">
-                    <button v-on:click="changeDropdownState" type="button" class="bg-gray-200 px-2 py-2 rounded-lg shadow-lg font-bold tracking-wider">
-                        {{ user.name.slice(0, 2).toUpperCase() }}
-                    </button>
-                    <div v-if="isDropdownOpen" class="absolute top-10 right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-hidden">
-                        <div class="grid grid-cols-4 px-2 py-2 gap-2 border-b border-gray-400 mb-2">
-                            <div class="flex justify-center items-center">
-                                <div class="bg-gray-400 px-2 py-2 rounded-lg text-white font-semibold">
-                                    {{ user.name.slice(0, 2).toUpperCase() }}
+                <div class="flex items-baseline">
+                    <div class="relative h-full mr-5" >
+                        <button class="bg-transparent text-white border px-[7px] py-[7px] rounded-md hover:border-blue-400 hover:text-blue-400" v-if="user">
+                            <span><ShoppingCart :size="18" /></span>
+                        </button>
+                        <div class="px-1 bg-red-600 absolute top-[-10px] right-[-3px] rounded-lg text-white">2</div>
+                    </div>
+                    <Link
+                        v-if="!user"
+                        :href="route('login')"
+                        class="rounded-2xl bg-green-600 px-5 py-[7px] font-semibold uppercase tracking-wide text-white transition-all delay-100 ease-in-out hover:bg-green-700"
+                    >
+                        Login</Link
+                    >
+
+                    <div v-else class="flex justify-center items-center relative">
+                        <button v-on:click="changeDropdownState" type="button" class="bg-gray-200 px-2 py-2 rounded-lg shadow-lg font-bold tracking-wider">
+                            {{ user.name.slice(0, 2).toUpperCase() }}
+                        </button>
+                        <div v-if="isDropdownOpen" class="pb-4 absolute top-10 right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-hidden">
+                            <div class="grid grid-cols-4 px-2 py-2 gap-2 border-b border-gray-400 mb-2">
+                                <div class="flex justify-center items-center">
+                                    <div class="bg-gray-400 px-2 py-2 rounded-lg text-white font-semibold">
+                                        {{ user.name.slice(0, 2).toUpperCase() }}
+                                    </div>
+                                </div>
+                                <div class="col-span-3">
+                                    <h1 class="text-md font-semibold">{{ user.name }}</h1>
+                                    <h1 class="text-sm text-gray-500">{{ user.email }}</h1>
                                 </div>
                             </div>
-                            <div class="col-span-3">
-                                <h1 class="text-md font-semibold">{{ user.name }}</h1>
-                                <h1 class="text-sm text-gray-500">{{ user.email }}</h1>
+                            <div v-for="dropdown in dropdownItems" v-bind:key="dropdown.name" class="relative">
+                                <Link v-if="dropdown.visible" :href="route(dropdown.url)" class="block px-4 py-1 text-sm text-gray-700 hover:bg-gray-200 overflow-hidden">{{ dropdown.name }}</Link>
                             </div>
+                            <Link method="post" :href="route('logout')" as="button" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-200">
+                                Sign out
+                            </Link>
                         </div>
-                        <div v-for="dropdown in dropdownItems" v-bind:key="dropdown.name" class="relative">
-                            <Link v-if="dropdown.visible" :href="route(dropdown.url)" class="block px-4 py-1 text-sm text-gray-700 hover:bg-gray-200 overflow-hidden">{{ dropdown.name }}</Link>
-                        </div>
-                        <Link method="post" :href="route('logout')" as="button" class="block w-full px-4 py-2 text-left text-sm text-gray-700">
-                            Sign out
-                        </Link>
                     </div>
                 </div>
             </div>
