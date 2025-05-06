@@ -26,4 +26,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('user/settings/profile', function(){
         return Inertia::render('settings/UserProfile');
     })->name('user.profile');
+    Route::patch('user/settings/profile', [ProfileController::class, 'updateUser'])->name('user.profile.update');
+    Route::put('user/settings/password', [PasswordController::class, 'update'])->name('user.password.update');
 });

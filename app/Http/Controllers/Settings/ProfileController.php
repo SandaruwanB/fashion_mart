@@ -40,6 +40,19 @@ class ProfileController extends Controller
         return to_route('profile.edit');
     }
 
+    public function updateUser(ProfileUpdateRequest $request): RedirectResponse
+    {
+        $request->user()->fill($request->validated());
+
+        if ($request->user()->isDirty('email')) {
+            $request->user()->email_verified_at = null;
+        }
+
+        $request->user()->save();
+
+        return to_route('user.profile');
+    }
+
     /**
      * Delete the user's profile.
      */
