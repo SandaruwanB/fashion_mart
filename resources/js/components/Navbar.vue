@@ -31,14 +31,14 @@ const dropdownItems = [
     },{
         name : "My sales",
         url : "seller.products",
-        visible : true,
+        visible : user?.role?.name == 'buyer',
     },{
         name : "My purchases",
         url : 'seller.products',
         visible : true
     },{
         name : "Settings",
-        url : "seller.products",
+        url : "user.profile",
         visible : true
     },
 ]

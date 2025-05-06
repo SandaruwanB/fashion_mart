@@ -5,7 +5,7 @@ use App\Http\Controllers\Settings\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', '/settings/profile');
 
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -18,4 +18,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('settings/appearance', function () {
         return Inertia::render('settings/Appearance');
     })->name('appearance');
+
+
+    Route::get('user/settings/password', function(){
+        return Inertia::render('settings/UserPassword');
+    })->name('user.settings');
+    Route::get('user/settings/profile', function(){
+        return Inertia::render('settings/UserProfile');
+    })->name('user.profile');
 });
