@@ -38,16 +38,16 @@
                             <label for="available_products" class="ml-2 text-gray-700">Available Products</label>
                         </div>
                         <div class="text-start pb-2">
-                            <input id="available_products" type="checkbox">
-                            <label for="available_products" class="ml-2 text-gray-700">Price Range</label>
+                            <input id="price_range" type="checkbox">
+                            <label for="price_range" class="ml-2 text-gray-700">Price Range</label>
                         </div>
                         <div class="text-start pb-2">
-                            <input id="available_products" type="checkbox">
-                            <label for="available_products" class="ml-2 text-gray-700">Top Rated</label>
+                            <input id="top_rated" type="checkbox">
+                            <label for="top_rated" class="ml-2 text-gray-700">Top Rated</label>
                         </div>
                         <div class="text-start pb-2">
-                            <input id="available_products" type="checkbox">
-                            <label for="available_products" class="ml-2 text-gray-700">Seller</label>
+                            <input id="seller" type="checkbox">
+                            <label for="seller" class="ml-2 text-gray-700">Seller</label>
                         </div>
                     </div>
                 </div>
@@ -64,8 +64,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-5 gap-4">
-                    <div v-if="categs.length > 0" v-for="(categ, index) in categs" :key="categ.id" class="mt-5">
+                <div class="grid grid-cols-5 gap-4 mt-5">
+                    <div v-if="categs.length > 0" v-for="(categ, index) in categs" :key="categ.id">
                         <img :src="categ.image" class="rounded-sm" alt="product">
                         <div class="flex justify-between mt-2">
                             <h1 class="font-bold text-lg">{{ categ.name }}</h1>

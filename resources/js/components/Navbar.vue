@@ -3,8 +3,10 @@ import { Input } from '@/components/ui/input';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { type SharedData, type User } from '@/types';
 import { ref } from 'vue';
+import { ShoppingCart } from 'lucide-vue-next';
 
 const searchInput = ref<HTMLInputElement | null>(null);
+const isDropdownOpen = ref<boolean>(false);
 const page = usePage<SharedData>();
 const user = page.props.auth.user as User;
 console.log(user);
@@ -17,28 +19,48 @@ const searchProducts = () => {
     console.log(form);
 };
 
+const changeDropdownState = () => {
+    isDropdownOpen.value = !isDropdownOpen.value;
+}
+
+const dropdownItems = [
+    {
+        name : "My products",
+        url : "/products",
+        visible : false
+    },{
+        name : "My sales",
+        url : "/sales",
+        visible : true,
+    },{
+        name : "My purchases",
+        url : '/purchases',
+        visible : true
+    },{
+        name : "Settings",
+        url : "/settings",
+        visible : true
+    },
+]
+
 const links = [
     {
         name: 'Home',
         url: 'home',
         show: true,
-    },
-    {
+    },{
         name: 'Products',
         url: 'products',
         show: true,
-    },
-    {
+    },{
         name: 'Services',
         url: 'services',
         show: true
-    },
-    {
+    },{
         name: 'About',
         url: 'about',
         show: true,
-    },
-    {
+    },{
         name: 'Contact',
         url: 'contact',
         show: user ? false : true,
@@ -52,7 +74,7 @@ const links = [
             <div class="hidden items-baseline md:flex">
                 <div class="hidden text-xl font-extrabold uppercase tracking-wider text-white lg:inline">Fashion Mart</div>
                 <div class="ml-10 flex">
-                    <div class="ml-5 text-lg" v-for="link in links">
+                    <div class="ml-5 text-lg" v-for="link in links" v-bind:key="link.name">
                         <div class="flex" v-if="link.show">
                             <Link class="text-[#dedede] hover:text-white" :href="route(link.url)">{{ link.name }}</Link>
                             <div class="ml-2 font-semibold text-green-500 hidden lg:inline-block">| | |</div>
@@ -77,6 +99,9 @@ const links = [
                         Search
                     </button>
                 </form>
+                <Link class="mr-5 bg-transparent text-white border border-gray-300 px-[7px] py-[7px] rounded-md hover:border-blue-400 hover:text-blue-400" v-if="user" :href="route('login')">
+                    <span><ShoppingCart :size="15" /></span>
+                </Link>
                 <Link
                     v-if="!user"
                     :href="route('login')"
@@ -84,9 +109,28 @@ const links = [
                 >
                     Login</Link
                 >
-                <div v-else class="flex justify-center items-center">
-                    <div class="bg-white p-2 rounded-full">
-                        {{ user.name }}
+                <div v-else class="flex justify-center items-center relative">
+                    <button v-on:click="changeDropdownState" type="button" class="bg-gray-200 px-2 py-2 rounded-lg shadow-lg font-bold tracking-wider">
+                        {{ user.name.slice(0, 2).toUpperCase() }}
+                    </button>
+                    <div v-if="isDropdownOpen" class="absolute top-10 right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-hidden">
+                        <div class="grid grid-cols-4 px-2 py-2 gap-2 border-b border-gray-400 mb-2">
+                            <div class="flex justify-center items-center">
+                                <div class="bg-gray-400 px-2 py-2 rounded-lg text-white font-semibold">
+                                    {{ user.name.slice(0, 2).toUpperCase() }}
+                                </div>
+                            </div>
+                            <div class="col-span-3">
+                                <h1 class="text-md font-semibold">{{ user.name }}</h1>
+                                <h1 class="text-sm text-gray-500">{{ user.email }}</h1>
+                            </div>
+                        </div>
+                        <div v-for="dropdown in dropdownItems" v-bind:key="dropdown.name" class="relative">
+                            <Link v-if="dropdown.visible" :href="route('login')" class="block px-4 py-1 text-sm text-gray-700 hover:bg-gray-200 overflow-hidden">{{ dropdown.name }}</Link>
+                        </div>
+                        <form method="POST" action="#" role="none">
+                            <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700" role="menuitem" tabindex="-1" id="menu-item-3">Sign out</button>
+                        </form>
                     </div>
                 </div>
             </div>

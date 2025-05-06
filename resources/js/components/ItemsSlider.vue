@@ -31,7 +31,7 @@ const addToCart = (slide:number)=>{
                 <div class="px-5 text-left bg-transparent">
                     <img :src="slide" alt="Product Image" class="w-full mt-4 h-auto mb-4 rounded-md">
                     <div class="flex justify-between">
-                        <h3 class="text-lg font-bold text-white">Ewww</h3>
+                        <h3 class="text-lg font-bold text-white">Test</h3>
                         <h3 class="text-green-400 font-semibold">2300.00 LKR</h3>
                     </div>
                     <div class="p-0 m-0 mb-4">

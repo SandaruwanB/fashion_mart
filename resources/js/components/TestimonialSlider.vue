@@ -30,7 +30,7 @@ const images = ref<string[]>([
                     <div class="flex justify-center">
                         <img :src="slide" alt="Product Image" class="w-20 h-20 mt-4 object-cover mb-4 rounded-full">
                     </div>
-                    <h3 class="text-lg font-bold text-gray-700 text-center">Sanath Nishantha</h3>
+                    <h3 class="text-lg font-bold text-gray-700 text-center">Nimal Karunapala</h3>
                     <div class="my-2 flex justify-center text-green-500">
                         <v-icon v-for="n in starsCount" :key="n" name="fa-star" scale="1.2" />
                     </div>
