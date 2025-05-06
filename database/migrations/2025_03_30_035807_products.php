@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('available_qty')->default(0);
             $table->integer('sold_qty')->default(0);
             $table->float('rating')->default(0.0);
+            $table->float('price')->default(0.0);
             $table->json('colors')->nullable();
             $table->json('images')->nullable();
 

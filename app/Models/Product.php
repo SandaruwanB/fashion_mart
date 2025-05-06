@@ -20,6 +20,7 @@ class Product extends Model
         'rating',
         'colors',
         'images',
+        'price',
         'categ_id',
         'seller_id'
     ];

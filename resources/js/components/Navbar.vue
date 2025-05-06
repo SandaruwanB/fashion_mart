@@ -27,7 +27,7 @@ const dropdownItems = [
     {
         name : "My products",
         url : "seller.products",
-        visible : true
+        visible : user?.role?.name == 'seller'
     },{
         name : "My sales",
         url : "seller.products",
@@ -128,9 +128,9 @@ const links = [
                         <div v-for="dropdown in dropdownItems" v-bind:key="dropdown.name" class="relative">
                             <Link v-if="dropdown.visible" :href="route(dropdown.url)" class="block px-4 py-1 text-sm text-gray-700 hover:bg-gray-200 overflow-hidden">{{ dropdown.name }}</Link>
                         </div>
-                        <form method="POST" action="#" role="none">
-                            <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700" role="menuitem" tabindex="-1" id="menu-item-3">Sign out</button>
-                        </form>
+                        <Link method="post" :href="route('logout')" as="button" class="block w-full px-4 py-2 text-left text-sm text-gray-700">
+                            Sign out
+                        </Link>
                     </div>
                 </div>
             </div>

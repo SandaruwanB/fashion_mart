@@ -65,25 +65,27 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-5 gap-4 mt-5">
-                    <div v-if="categs.length > 0" v-for="(categ, index) in categs" :key="categ.id">
-                        <img :src="categ.image" class="rounded-sm" alt="product">
-                        <div class="flex justify-between mt-2">
-                            <h1 class="font-bold text-lg">{{ categ.name }}</h1>
-                            <h1 class="text-green-500 font-bold">2800.00 LKR</h1>
-                        </div>
-                        <div>
-                            <div class="text-yellow-500">
-                                <v-icon v-for="n in starsCount" :key="n" name="fa-star" scale="1.2" />
+                    <div v-if="categs.length > 0">
+                        <div v-for="categ in categs" :key="categ.id">
+                            <img :src="categ.image" class="rounded-sm" alt="product">
+                            <div class="flex justify-between mt-2">
+                                <h1 class="font-bold text-lg">{{ categ.name }}</h1>
+                                <h1 class="text-green-500 font-bold">2800.00 LKR</h1>
                             </div>
-                            <p class="text-gray-500">{{ categ.type }}</p>
-                        </div>
-                        <div class="mt-1 flex justify-between">
-                            <p class="text-gray-500"><span class="text-blue-800 font-bold">20</span> Items Sold</p>
-                            <p class="text-gray-500"><span class="text-red-800 font-bold">2</span> Items Left</p>
+                            <div>
+                                <div class="text-yellow-500">
+                                    <v-icon v-for="n in starsCount" :key="n" name="fa-star" scale="1.2" />
+                                </div>
+                                <p class="text-gray-500">{{ categ.type }}</p>
+                            </div>
+                            <div class="mt-1 flex justify-between">
+                                <p class="text-gray-500"><span class="text-blue-800 font-bold">20</span> Items Sold</p>
+                                <p class="text-gray-500"><span class="text-red-800 font-bold">2</span> Items Left</p>
+                            </div>
                         </div>
                     </div>
                     <div v-else class="col-span-5">
-                        <div class="text-center border border-blue-600 bg-[rgba(0,0,255,0.2)] w-full">
+                        <div class="text-center border py-1 border-[rgba(89,167,227,0.6)] bg-[rgba(89,167,227,0.2)] w-full rounded-md">
                             No Products to show
                         </div>
                     </div>

@@ -24,10 +24,20 @@ class ProductController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function getUsersProducts(){
+    public function getUsersProducts(Request $request){
         $user = Auth::user()->id;
-        $products = Product::where('seller_id', '=', $user)->orderBy('created_at', 'DESC')->paginate(20);
-        return Inertia::render('user/Products', ['products' => $products]);
+        $search = $request->input('search');
+
+        $query = Product::where('seller_id', $user);
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        $products = $query->orderBy('created_at', 'DESC')->paginate(20)->withQueryString();;
+        return Inertia::render('user/Products', ['products' => $products, 'filters' => ['search' => $search]]);
     }
 
     public function create()
