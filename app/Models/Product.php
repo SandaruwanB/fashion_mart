@@ -20,7 +20,8 @@ class Product extends Model
         'rating',
         'colors',
         'images',
-        'categ_id'
+        'categ_id',
+        'seller_id'
     ];
 
     protected $casts = [
@@ -34,5 +35,9 @@ class Product extends Model
 
     public function saleLine(){
         return $this->hasMany(SalesLines::class, 'product_id');
+    }
+
+    public function seller(){
+        return $this->belongsTo(User::class, 'seller_id');
     }
 }

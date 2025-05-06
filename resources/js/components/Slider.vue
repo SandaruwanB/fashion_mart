@@ -2,7 +2,11 @@
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel';
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 import { reactive } from 'vue';
+import { type SharedData, type User } from '@/types';
+import { Link, usePage } from '@inertiajs/vue3';
 
+const page = usePage<SharedData>();
+const user = page.props.auth.user as User;
 
 defineProps<{
     slides : Array<{
@@ -26,8 +30,11 @@ const mainCarouselConf = reactive({
                 <div class=" absolute z-50 w-full h-full flex justify-center items-center flex-col text-center">
                     <span class="text-white font-bold text-5xl px-4">{{ slide.heading }}</span>
                     <span class="text-white mt-5 text-lg tracking-wide px-4">{{ slide.sub_title }}</span>
-                    <div class="mt-10">
-                        <button class="px-8 py-2 bg-white border-2 border-white rounded-sm text-lg text-black font-bold tracking-wide hover:text-white hover:bg-transparent">Get Started</button>
+                    <div class="mt-10" v-if="!user">
+                        <Link :href="route('login')" class="px-8 py-2 bg-white border-2 border-white rounded-sm text-lg text-black font-bold tracking-wide hover:text-white hover:bg-transparent">Get Started</Link>
+                    </div>
+                    <div class="mt-10" v-else>
+                        <Link :href="route('products')" class="px-8 py-2 bg-white border-2 border-white rounded-sm text-lg text-black font-bold tracking-wide hover:text-white hover:bg-transparent">Start Shopping</Link>
                     </div>
                 </div>
                 <img :src="slide.image" class="w-full h-full object-cover brightness-50" alt="img">

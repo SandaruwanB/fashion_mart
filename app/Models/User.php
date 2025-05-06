@@ -57,6 +57,10 @@ class User extends Authenticatable
         return $this->hasMany(Sales::class, 'buyer_id');
     }
 
+    public function products(){
+        return $this->hasMany(Product::class, 'seller_id');
+    }
+
     public function hasRole($roleName){
         return $this->role && $this->role->name === $roleName;
     }
