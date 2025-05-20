@@ -20,7 +20,8 @@ class ProductController extends Controller
 
     public function indexUser(){
         $categs = ProductCateg::all();
-        return Inertia::render('Products', ['categs' => $categs]);
+        $products = Product::paginate(15);
+        return Inertia::render('Products', ['categs' => $categs, 'products' => $products]);
     }
 
     public function indexSeller(Request $request){

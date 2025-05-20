@@ -62,7 +62,7 @@ const deleteProduct = (id : number)=>{
 
 const goToPage = (page: number, max_pages: number)=>{
     if (page > 0 && page <= max_pages){
-        router.get(`/admin/contacts?page=${page}`);
+        router.get(`/sell/products?page=${page}`);
     }
 }
 </script>

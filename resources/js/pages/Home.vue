@@ -13,6 +13,16 @@ defineProps<{
         heading : string,
         sub_title : string,
         is_active : boolean
+    }>,
+    products? : Array<{
+        id : number,
+        name : string,
+        sub_name : string,
+        available_qty : number,
+        sold_qty : number,
+        rating : number,
+        price : number,
+        images : string[],
     }>
 }>();
 </script>
@@ -79,7 +89,7 @@ defineProps<{
                     <span class="text-white">Check out our most popular styles — loved by our customers for their comfort, quality, and style. From everyday basics to standout pieces, there's something here for everyone.</span>
                 </div>
             </div>
-            <ItemsSlider />
+            <ItemsSlider :products="products" />
             <div class="flex justify-center">
                 <Link href="/products" class="bg-green-700 text-white px-7 py-1 text-lg rounded-sm hover:bg-green-800">View All</Link>
             </div>
