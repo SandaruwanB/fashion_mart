@@ -8,11 +8,8 @@ import { Head } from '@inertiajs/vue3';
     <Head title="Dashboard" />
     <div class="flex h-screen flex-col overflow-hidden">
         <SellerTopBar />
-        <div class="flex flex-1 flex-col md:flex-row">
-            <SellerSideBar class="hidden md:block" />
-            <div class="flex-1 p-4 md:p-8">
-                <!-- Dashboard content -->
-            </div>
+        <SellerSideBar class="hidden md:fixed md:inset-y-0 md:left-0 md:block md:w-64 md:h-screen" />
+        <div class="flex-1 p-4 md:p-8 md:ml-64 overflow-y-auto h-screen">
         </div>
     </div>
 </template>

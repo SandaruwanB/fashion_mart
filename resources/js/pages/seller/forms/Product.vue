@@ -1,18 +1,11 @@
 <script setup lang="ts">
 import SellerSideBar from '@/components/SellerSideBar.vue';
 import SellerTopBar from '@/components/SellerTopBar.vue';
-import { ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { Head, Link, router as Inertia } from '@inertiajs/vue3';
 import Swal from 'sweetalert2';
 
-defineProps<{
-    categs : Array<{
-        id : number,
-        name : string,
-        type : string,
-        image : string
-    }>
-}>();
+
 
 const name = ref('');
 const short_description = ref('');
@@ -21,6 +14,38 @@ const price = ref('');
 const available_quantity = ref('');
 const description = ref('');
 const images = ref<string[]>([]);
+
+const props = defineProps<{
+    categs : Array<{
+        id : number,
+        name : string,
+        type : string,
+        image : string
+    }>,
+    product? : {
+        id : number,
+        name : string,
+        sub_name : string,
+        available_qty : number,
+        price : number,
+        images : string[],
+        categ_id : number,
+        description : string,
+    }
+}>();
+
+
+onMounted(()=>{
+    if (props.product) {
+        name.value = props.product.name;
+        short_description.value = props.product.sub_name;
+        price.value = props.product.price.toString();
+        available_quantity.value = props.product.available_qty.toString();
+        description.value = props.product.description;
+        category_id.value = props.product.categ_id.toString();
+        images.value = props.product.images;
+    }
+});
 
 function handleFiles(event: Event) {
     const files = (event.target as HTMLInputElement).files;
@@ -41,7 +66,37 @@ function removeImage(index: number) {
     images.value.splice(index, 1);
 }
 
+const isEdit = computed(()=>!!props.product);
 function submitForm() {
+    if (isEdit.value){
+        updateProduct(props.product!.id);
+    }else{
+        createProduct();
+    }
+}
+
+function updateProduct(id : number){
+    const payload = {
+        name: name.value,
+        sub_name : short_description.value,
+        description : description.value,
+        price: price.value,
+        available_qty : available_quantity.value,
+        images: images.value,
+        categ_id : category_id.value,
+    };
+    Inertia.put(route('seller.products.update', {id}), payload, {
+        onSuccess: () => {
+            showSuccessMessage("Successfully Updated", "Product succesfully updated.");
+        },
+        onError: (errors) => {
+            console.error(errors);
+        },
+    });
+}
+
+
+function createProduct() {
     const payload = {
         name: name.value,
         sub_name : short_description.value,
@@ -82,14 +137,13 @@ function showSuccessMessage(title:string, message:string){
     <Head title="Add product" />
     <div class="flex h-screen flex-col overflow-hidden">
         <SellerTopBar />
-        <!-- Fixed Sidebar -->
         <SellerSideBar class="hidden md:fixed md:inset-y-0 md:left-0 md:block md:w-64 md:h-screen" />
-        <!-- Main Content -->
         <div class="flex-1 p-4 md:p-8 md:ml-64 overflow-y-auto h-screen">
             <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <h1 class="text-2xl font-semibold text-gray-600 tracking-wide">
                     <Link :href="route('seller.products')">My Products</Link> /
-                    <span class="text-lg">Add product</span>
+                    <span v-if="!props.product" class="text-lg">Add product</span>
+                    <span v-else class="text-lg">{{ props.product!.name }}</span>
                 </h1>
             </div>
             <div class="max-w-xl rounded bg-white p-6">
@@ -100,9 +154,9 @@ function showSuccessMessage(title:string, message:string){
                     </div>
                     <div>
                         <label class="mb-1 block text-gray-600">Product category</label>
-                        <select v-model="category_id" class="w-full rounded border px-3 py-2" required >
+                        <select v-model="category_id" class="w-full rounded border px-3 py-2" required>
                             <option value="" disabled>Select a category</option>
-                            <option v-for="categ in categs" :key="categ.id" :value="categ.id">
+                            <option v-for="categ in props.categs" :key="categ.id" :value="categ.id">
                                 {{ categ.name }}
                             </option>
                         </select>
@@ -139,8 +193,11 @@ function showSuccessMessage(title:string, message:string){
                             </div>
                         </div>
                     </div>
-                    <button type="submit" class="rounded bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">
+                    <button v-if="!props.product" type="submit" class="rounded bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">
                         Add Product
+                    </button>
+                    <button v-else type="submit" class="rounded bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">
+                        Update Product
                     </button>
                 </form>
             </div>

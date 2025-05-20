@@ -21,7 +21,7 @@ const links = [{
 <template>
     <aside class="flex h-screen w-64 flex-col border-r border-gray-200 bg-white">
         <div class="border-b border-gray-200 p-6">
-            <h2 class="text-2xl font-bold text-gray-800">Seller Dashboard</h2>
+            <h2 class="text-2xl font-bold text-gray-700">Fashion Seller</h2>
         </div>
         <nav class="flex-1 p-4">
             <ul class="space-y-2">

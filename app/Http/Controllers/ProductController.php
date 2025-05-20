@@ -24,7 +24,9 @@ class ProductController extends Controller
     }
 
     public function indexSeller(Request $request){
-        return Inertia::render('seller/Products');
+        $user = Auth::user()->id;
+        $products = Product::where('seller_id', $user)->paginate(12);
+        return Inertia::render('seller/Products', ['products' => $products]);
     }
     /**
      * Show the form for creating a new resource.
@@ -41,7 +43,7 @@ class ProductController extends Controller
             });
         }
 
-        $products = $query->orderBy('created_at', 'DESC')->paginate(20)->withQueryString();;
+        $products = $query->orderBy('created_at', 'DESC')->paginate(20)->withQueryString();
         return Inertia::render('user/Products', ['products' => $products, 'filters' => ['search' => $search]]);
     }
 
@@ -57,7 +59,6 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $userId = Auth::user()->id;
-        Log::info($request->all());
         Product::create([
             'name' => $request->name,
             'sub_name' => $request->sub_name,
@@ -75,7 +76,9 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $categs = ProductCateg::all();
+        $product = Product::findOrFail($id);
+        return Inertia::render('seller/forms/Product', ['product' => $product, 'categs' => $categs]);
     }
 
     /**
@@ -91,7 +94,16 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $product->update([
+            'name' => $request->name,
+            'sub_name' => $request->sub_name,
+            'description' => $request->description,
+            'available_qty' => $request->available_qty,
+            'price' => $request->price,
+            'images' => $request->images,
+            'categ_id' => $request->categ_id
+        ]);
     }
 
     /**
@@ -99,6 +111,7 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $product->delete();
     }
 }
