@@ -17,7 +17,7 @@ class SalesLines extends Model
         'payment_method',
     ];
 
-    public function sale(){
+    public function buyer(){
         return $this->belongsTo(User::class, 'buyer_id');
     }
 

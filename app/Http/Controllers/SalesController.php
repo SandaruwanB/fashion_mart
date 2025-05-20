@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use App\Models\Product;
+use App\Models\SalesLines;
 
 class SalesController extends Controller
 {
@@ -15,7 +17,11 @@ class SalesController extends Controller
     }
 
     public function indexSeller(Request $request){
-        return Inertia::render('seller/Orders');
+        $sellerId = auth()->id();
+
+        $productIds = Product::where('seller_id', $sellerId)->pluck('id');
+        $orders = SalesLines::with(['product', 'buyer'])->whereIn('product_id', $productIds)->where('status', 'sale')->orderByDesc('created_at')->paginate(20);
+        return Inertia::render('seller/Orders', ['sales' => $orders]);
     }
 
     /**
