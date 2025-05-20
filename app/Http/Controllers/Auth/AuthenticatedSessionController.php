@@ -34,10 +34,14 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
         $request->session()->regenerate();
 
-        $user = User::where('email', $request->email)->first();
-        if ($user && $user->role->name == 'admin') {
+        $user = Auth::user();
+
+        if ($user->role->name === 'admin') {
             return redirect()->intended(route('dashboard', absolute: false));
+        } elseif ($user->role->name === 'seller') {
+            return redirect()->intended(route('seller.dashboard', absolute: false));
         }
+
         return redirect()->intended(route('home', absolute: false));
     }
 

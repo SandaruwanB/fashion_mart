@@ -23,16 +23,7 @@ const changeDropdownState = () => {
     isDropdownOpen.value = !isDropdownOpen.value;
 }
 
-const dropdownItems = [
-    {
-        name : "My products",
-        url : "seller.products",
-        visible : user?.role?.name == 'seller'
-    },{
-        name : "My sales",
-        url : "seller.products",
-        visible : user?.role?.name == 'buyer',
-    },{
+const dropdownItems = [{
         name : "My purchases",
         url : 'seller.products',
         visible : true
@@ -100,8 +91,8 @@ const links = [
                     </button>
                 </form>
                 <div class="flex items-baseline">
-                    <div class="relative h-full mr-5" >
-                        <button class="bg-transparent text-white border px-[7px] py-[7px] rounded-md hover:border-blue-400 hover:text-blue-400" v-if="user">
+                    <div class="relative h-full mr-5" v-if="user" >
+                        <button class="bg-transparent text-white border px-[7px] py-[7px] rounded-md hover:border-blue-400 hover:text-blue-400" >
                             <span><ShoppingCart :size="18" /></span>
                         </button>
                         <div class="px-1 bg-red-600 absolute top-[-10px] right-[-3px] rounded-lg text-white">2</div>

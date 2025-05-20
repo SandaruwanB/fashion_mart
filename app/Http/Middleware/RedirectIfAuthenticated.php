@@ -17,22 +17,18 @@ class RedirectIfAuthenticated
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check()){
+        if (Auth::check()) {
             $user = Auth::user();
 
-            if ($request->is('admin/dashboard') && $user->role->name === 'admin') {
-                return $next($request);
+            if ($user->role->name === 'admin') {
+                return redirect('admin/dashboard');
+            } elseif ($user->role->name === 'seller') {
+                return redirect('sell/dashboard');
             } else{
-                return $next($request);
-            }
-
-            switch ($user->role->name) {
-                case 'admin':
-                    return redirect('admin/dashboard');
-                default :
-                    return 0;
+                return redirect('/');
             }
         }
+
         return $next($request);
     }
 }

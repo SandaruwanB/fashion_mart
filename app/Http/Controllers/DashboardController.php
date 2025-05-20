@@ -14,6 +14,10 @@ class DashboardController extends Controller
         return Inertia::render('admin/Dashboard');
     }
 
+    public function indexSeller(){
+        return Inertia::render('seller/Dashboard');
+    }
+
     /**
      * Show the form for creating a new resource.
      */

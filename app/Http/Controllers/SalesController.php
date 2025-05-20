@@ -14,6 +14,10 @@ class SalesController extends Controller
         return Inertia::render('admin/Sales');
     }
 
+    public function indexSeller(Request $request){
+        return Inertia::render('seller/Orders');
+    }
+
     /**
      * Show the form for creating a new resource.
      */

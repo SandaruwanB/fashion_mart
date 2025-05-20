@@ -21,6 +21,10 @@ class ProductController extends Controller
         $categs = ProductCateg::all();
         return Inertia::render('Products', ['categs' => $categs]);
     }
+
+    public function indexSeller(Request $request){
+        return Inertia::render('seller/Products');
+    }
     /**
      * Show the form for creating a new resource.
      */

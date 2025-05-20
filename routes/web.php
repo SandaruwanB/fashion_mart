@@ -29,7 +29,13 @@ Route::middleware([RedirectIfAuthenticated::class])->group(function () {
 });
 
 Route::middleware(['auth', 'role:seller'])->group(function (){
-    Route::get('user/sell/products', [ProductController::class, 'getUsersProducts'])->name('seller.products');
+    Route::get('sell/dashboard', [DashboardController::class, 'indexSeller'])->name('seller.dashboard');
+    Route::get('sell/products', [ProductController::class, 'indexSeller'])->name('seller.products');
+    Route::get('sell/orders', [SalesController::class, 'indexSeller'])->name('seller.orders');
+});
+
+Route::middleware(['auth', 'role:buyer'])->group(function (){
+
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
