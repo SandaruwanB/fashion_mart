@@ -10,8 +10,8 @@
     import { Label } from '@/components/ui/label';
     import SettingsLayout from '@/layouts/settings/UserLayout.vue';
     import { type SharedData, type User } from '@/types';
-import Navbar from '@/components/Navbar.vue';
-import Footer from '@/components/Footer.vue';
+    import Navbar from '@/components/Navbar.vue';
+    import Footer from '@/components/Footer.vue';
 
     interface Props {
         mustVerifyEmail: boolean;

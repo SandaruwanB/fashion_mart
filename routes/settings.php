@@ -28,4 +28,13 @@ Route::middleware(['auth'])->group(function () {
     })->name('user.profile');
     Route::patch('user/settings/profile', [ProfileController::class, 'updateUser'])->name('user.profile.update');
     Route::put('user/settings/password', [PasswordController::class, 'update'])->name('user.password.update');
+
+    Route::get('sell/settings/password', function(){
+        return Inertia::render('settings/SellerPassword');
+    })->name('seller.settings');
+    Route::get('sell/settings/profile', function(){
+        return Inertia::render('settings/SellerProfile');
+    })->name('seller.profile');
+    Route::patch('sell/settings/profile', [ProfileController::class, 'updateSeller'])->name('seller.profile.update');
+    Route::put('sell/settings/password', [PasswordController::class, 'update'])->name('seller.password.update');
 });

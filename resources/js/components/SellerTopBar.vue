@@ -54,7 +54,7 @@ onBeforeUnmount(() => {
                     ref="dropdownRef"
                     class="absolute right-0 z-50 top-10 w-40 rounded border border-gray-200 bg-white shadow-lg"
                 >
-                    <a href="/sell/settings" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</a>
+                    <Link :href="route('seller.profile')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</Link>
                     <Link method="post" :href="route('logout')" as="button" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-200">
                                 Sign out
                     </Link>
