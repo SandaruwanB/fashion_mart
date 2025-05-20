@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
+import { type SharedData, type User } from '@/types';
 
 const dropdownOpen = ref(false);
 const dropdownRef = ref<HTMLElement | null>(null);
+const page = usePage<SharedData>();
+const user = page.props.auth.user as User;
 
 function toggleDropdown() {
     dropdownOpen.value = !dropdownOpen.value;
@@ -38,12 +41,12 @@ onBeforeUnmount(() => {
             <span class="text-xl font-bold text-gray-800">Fashion Seller</span>
         </div>
         <div class="relative flex items-center space-x-4">
-            <span class="mr-1 hidden md:inline">Sandaruwan Bandara</span>
+            <span class="mr-1 hidden md:inline">{{ user.name }}</span>
             <button
                 @click="toggleDropdown"
                 class="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300 font-semibold text-gray-700 focus:outline-none"
             >
-                S
+                {{ user.name.slice(0, 1).toUpperCase() }}
             </button>
             <transition name="fade">
                 <div

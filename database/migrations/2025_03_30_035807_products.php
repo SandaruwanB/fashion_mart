@@ -24,7 +24,7 @@ return new class extends Migration
             $table->json('images')->nullable();
 
             $table->foreignId('categ_id')->nullable()->constrained('product_categs')->nullOnDelete();
-            $table->foreignId('seller_id')->nullable()->constrained('products')->nullOnDelete();
+            $table->foreignId('seller_id')->nullable()->constrained('users')->nullOnDelete();
 
             $table->timestamps();
         });

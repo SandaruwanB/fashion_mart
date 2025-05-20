@@ -7,6 +7,7 @@ use Inertia\Inertia;
 use App\Models\ProductCateg;
 use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ProductController extends Controller
 {
@@ -46,7 +47,8 @@ class ProductController extends Controller
 
     public function create()
     {
-        //
+        $categs = ProductCateg::all();
+        return Inertia::render('seller/forms/Product', ['categs' => $categs]);
     }
 
     /**
@@ -54,7 +56,18 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $userId = Auth::user()->id;
+        Log::info($request->all());
+        Product::create([
+            'name' => $request->name,
+            'sub_name' => $request->sub_name,
+            'description' => $request->description,
+            'available_qty' => $request->available_qty,
+            'price' => $request->price,
+            'images' => $request->images,
+            'categ_id' => $request->categ_id,
+            'seller_id' => $userId
+        ]);
     }
 
     /**

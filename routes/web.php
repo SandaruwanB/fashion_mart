@@ -32,6 +32,8 @@ Route::middleware(['auth', 'role:seller'])->group(function (){
     Route::get('sell/dashboard', [DashboardController::class, 'indexSeller'])->name('seller.dashboard');
     Route::get('sell/products', [ProductController::class, 'indexSeller'])->name('seller.products');
     Route::get('sell/orders', [SalesController::class, 'indexSeller'])->name('seller.orders');
+    Route::get('sell/products/add', [ProductController::class, 'create'])->name('seller.products.create');
+    Route::post('sell/products/add', [ProductController::class, 'store'])->name('seller.products.store');
 });
 
 Route::middleware(['auth', 'role:buyer'])->group(function (){
