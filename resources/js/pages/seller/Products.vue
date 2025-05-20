@@ -4,6 +4,7 @@ import SellerTopBar from '@/components/SellerTopBar.vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref, computed } from 'vue';
 import Swal from 'sweetalert2';
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
 const search = ref('');
 const props = defineProps<{
@@ -57,6 +58,12 @@ const deleteProduct = (id : number)=>{
             });
         }
     });
+}
+
+const goToPage = (page: number, max_pages: number)=>{
+    if (page > 0 && page <= max_pages){
+        router.get(`/admin/contacts?page=${page}`);
+    }
 }
 </script>
 
@@ -114,6 +121,11 @@ const deleteProduct = (id : number)=>{
             </div>
             <div class="w-full bg-[rgba(0,0,255,0.3)] text-center border border-blue-900" v-else>
                 <span class="py-1">No Products to show</span>
+            </div>
+            <div class="mt-10 flex items-center">
+                <button class="bg-gray-800 text-white px-1 py-1 rounded-md mr-3 hover:bg-gray-950" @click="goToPage(products.current_page - 1, products.last_page)"><ChevronLeft /></button>
+                {{ products.current_page }}
+                <button class="bg-gray-800 text-white px-1 py-1 rounded-md ml-3 hover:bg-gray-950" @click="goToPage(products.current_page + 1, products.last_page)"><ChevronRight /></button>
             </div>
         </div>
     </div>

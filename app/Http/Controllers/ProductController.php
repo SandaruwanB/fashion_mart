@@ -43,7 +43,7 @@ class ProductController extends Controller
             });
         }
 
-        $products = $query->orderBy('created_at', 'DESC')->paginate(20)->withQueryString();
+        $products = $query->orderBy('created_at', 'DESC')->paginate(10)->withQueryString();
         return Inertia::render('user/Products', ['products' => $products, 'filters' => ['search' => $search]]);
     }
 
