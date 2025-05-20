@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Inertia\Inertia;
+use App\Models\Product;
+use App\Models\SalesLines;
 
 class DashboardController extends Controller
 {
@@ -14,8 +16,27 @@ class DashboardController extends Controller
         return Inertia::render('admin/Dashboard');
     }
 
-    public function indexSeller(){
-        return Inertia::render('seller/Dashboard');
+    public function indexSeller()
+    {
+        $sellerId = auth()->id();
+
+        $productIds = Product::where('seller_id', $sellerId)->pluck('id');
+        $totalOrders = SalesLines::whereIn('product_id', $productIds)->count();
+        $totalEarnings = SalesLines::whereIn('product_id', $productIds)->sum('total_price');
+        $monthlySales = SalesLines::whereIn('product_id', $productIds)
+            ->selectRaw('MONTH(created_at) as month, SUM(total_price) as total')
+            ->groupBy('month')
+            ->orderBy('month')
+            ->pluck('total', 'month');
+
+        $totalProducts = $productIds->count();
+
+        return Inertia::render('seller/Dashboard', [
+            'totalProducts' => $totalProducts,
+            'totalOrders' => $totalOrders,
+            'totalEarnings' => $totalEarnings,
+            'monthlySales' => $monthlySales,
+        ]);
     }
 
     /**

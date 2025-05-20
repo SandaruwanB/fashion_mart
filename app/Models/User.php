@@ -53,8 +53,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function sale(){
-        return $this->hasMany(Sales::class, 'buyer_id');
+    public function salesLines(){
+        return $this->hasMany(SalesLines::class, 'buyer_id');
     }
 
     public function products(){

@@ -7,15 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 class SalesLines extends Model
 {
     protected $fillable = [
-        'order_id',
+        'buyer_id',
         'product_id',
         'qty',
         'unit_price',
         'total_price',
+        'status',
+        'payment_status',
+        'payment_method',
     ];
 
     public function sale(){
-        return $this->belongsTo(Sales::class, 'order_id');
+        return $this->belongsTo(User::class, 'buyer_id');
     }
 
     public function product(){

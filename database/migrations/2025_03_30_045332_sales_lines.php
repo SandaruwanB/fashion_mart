@@ -14,7 +14,10 @@ return new class extends Migration
         Schema::create('sales_lines', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('order_id')->nullable()->constrained('sales')->nullOnDelete();
+            $table->foreignId('buyer_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('status')->default('draft');
+            $table->string('payment_status')->default('pending');
+            $table->string('payment_method')->nullable();
             $table->foreignId('product_id')->nullable()->constrained('products')->nullOnDelete();
             $table->integer('qty')->default(0);
             $table->float('unit_price')->default(0.0);
