@@ -44,10 +44,10 @@ const addToCart = (slide : number)=>{
                         <span class="text-sm text-gray-100">{{ product.sub_name }}</span>
                     </div>
                     <div class="flex items-center mb-2">
-                        <span v-for="i in 5" :key="i" class="text-yellow-400 text-base">
+                        <span v-for="i in 5" :key="i" class="text-yellow-300 text-xl">
                             {{ i <= product.rating ? '★' : '☆' }}
                         </span>
-                        <span class="ml-2 text-xs text-gray-200">({{ product.rating }})</span>
+                        <span class="ml-2 text-lg text-gray-200">({{ product.rating }})</span>
                     </div>
                     <button
                         @click="addToCart(product.id)"
@@ -77,16 +77,16 @@ const addToCart = (slide : number)=>{
         <Carousel class="bg-rgba(0,0,0,0.4)" v-bind="mainCarouselConfSm">
             <Slide v-for="(product, index) in props.products" :key="index">
                 <div class="px-5 text-left bg-transparent">
-                    <img :src="product.images[0]" alt="Product Image" class="w-full mt-4 h-auto mb-4 rounded-md">
+                    <img :src="product.images[0]" alt="Product Image" class="mt-4 w-full h-36 bg-cover mb-4 rounded-md">
                     <div class="flex justify-between">
                         <h3 class="text-lg font-semibold mb-2 text-white">{{ product.name }}</h3>
                         <h3>{{ product.price }} LKR</h3>
                     </div>
                     <div class="flex items-center mb-2">
-                        <span v-for="i in 5" :key="i" class="text-yellow-400 text-base">
+                        <span v-for="i in 5" :key="i" class="text-yellow-300 text-xl">
                         {{ i <= product.rating ? '★' : '☆' }}
                         </span>
-                        <span class="ml-2 text-xs text-gray-200">({{ product.rating }})</span>
+                        <span class="ml-2 text-lg text-gray-200">({{ product.rating }})</span>
                     </div>
                     <button
                         @click="addToCart(product.id)"
