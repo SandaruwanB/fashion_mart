@@ -2,11 +2,12 @@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link, router } from '@inertiajs/vue3';
-import { Trash2, ChevronLeft, ChevronRight, Pencil, ShieldCheck, ShieldMinus } from 'lucide-vue-next';
+import { Trash2, Pencil, ShieldCheck, ShieldMinus } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
 
 defineProps<{
     slides : Array<{
+        id : number,
         image : string,
         heading : string,
         sub_title : string,
@@ -69,8 +70,8 @@ const editSlide = (id:number)=>{
                         <th></th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr v-if="slides.length > 0" v-for="(slide, index) in slides" :key="index">
+                <tbody v-if="slides.length > 0">
+                    <tr v-for="(slide, index) in slides" :key="index">
                         <td class="text-center py-2">{{ index + 1 }}</td>
                         <td class="flex justify-center items-center"><img :src="slide.image" width="50" alt="img"></td>
                         <td class="py-2">{{ slide.heading.split(" ").slice(0, 6).join(" ") + "..." }}</td>
@@ -86,7 +87,10 @@ const editSlide = (id:number)=>{
                             <button @click="removeSlide(slide.id)" class="px-[2px] py-[2px] border border-red-600 rounded-md text-red-600 hover:bg-[rgba(255,0,0,0.2)]"><Trash2 /></button>
                         </td>
                     </tr>
-                    <tr v-else>
+
+                </tbody>
+                <tbody v-else>
+                    <tr>
                         <td class="text-center py-2" colspan="6">No Slides to Show</td>
                     </tr>
                 </tbody>
