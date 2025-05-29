@@ -33,7 +33,7 @@
             Our services are designed to ensure a seamless and enjoyable shoping experience for all fashion lovers.
         </div>
         <div class="grid grid-cols-1 gap-10 lg:gap-16 md:grid-cols-3 text-center mt-20">
-            <div class="flex flex-col justify-center" v-for="service in services">
+            <div class="flex flex-col justify-center" v-for="service in services" v-bind:key="service.name">
                 <div class="flex justify-center">
                     <div class="bg-green-600 p-3 rounded-full text-white">
                         <v-icon :name="service.icon" scale="2" />
