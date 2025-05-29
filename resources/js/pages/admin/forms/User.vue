@@ -76,24 +76,30 @@ function showSuccessMessage(title:string, message:string){
 <template>
     <Head title="Users" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="px-10 w-full mt-8">
-            <h1 class="text-lg"><span v-if="!props.user">Add user</span><span v-else>{{ props.user.name }}</span></h1>
-            <div class="row mt-8">
-                <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input v-model="form.name" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="text" placeholder="User name">
+        <div class="max-w-3xl">
+            <div class="bg-white rounded-xl p-8">
+                <h1 class="text-2xl font-bold mb-8 text-gray-700 flex items-center gap-2">
+                    <span v-if="!props.user.id">Add user</span><span v-else>{{ props.user.name }}</span>
+                </h1>
+                <form @submit.prevent="submit" class="space-y-6">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">User name</label>
+                        <input v-model="form.name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition" type="text" placeholder="User name">
                         <InputError :message="form.errors.name" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input v-model="form.email" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="email" placeholder="Email">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Email</label>
+                        <input v-model="form.email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition" type="email" placeholder="Email">
                         <InputError :message="form.errors.email" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input v-model="form.password" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="password" placeholder="Password">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Password</label>
+                        <input v-model="form.password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition" type="password" placeholder="Password">
                         <InputError :message="form.errors.password" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <select v-model="form.role" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">User role</label>
+                        <select v-model="form.role" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition">
                             <option value="">Select role</option>
                             <option v-for="role in roles" :key="role.id" :value="role.id">
                                 {{ role.name }}
@@ -102,7 +108,7 @@ function showSuccessMessage(title:string, message:string){
                         <InputError :message="form.errors.role" />
                     </div>
                     <div class="w-full col-span-3">
-                        <button v-if="!props.user" class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
+                        <button v-if="!props.user.id" class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
                             <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
                             Create
                         </button>

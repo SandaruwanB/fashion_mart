@@ -57,7 +57,6 @@ const submit = ()=>{
 }
 
 const update = ()=>{
-    console.log("called1");
     form.put(route('categ.update', {id : props.categ.id}), {
         onSuccess : ()=>{
             showSuccessMessage("Successfully Updated", "Product category succesfully update.")
@@ -89,26 +88,31 @@ function showSuccessMessage(title:string, message:string){
 <template>
     <Head title="Users" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="px-10 w-full mt-8">
-            <h1 class="text-lg"><span v-if="!categ.name">Add Product Category</span><span v-else>{{ categ.name }}</span></h1>
-            <div class="row mt-8">
-                <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div v-if="form.image" class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <img :src="form.image" alt="image">
+        <div class="max-w-3xl">
+            <div class="bg-white rounded-xl p-8">
+                <h1 class="text-2xl font-bold mb-8 text-gray-700 flex items-center gap-2">
+                    <span v-if="!categ.name">Add Product Category</span><span v-else>{{ categ.name }}</span>
+                </h1>
+                <form @submit.prevent="submit" class="space-y-6">
+                    <div v-if="form.image" class="flex justify-center mb-4">
+                        <img :src="form.image" alt="image" class="rounded-lg shadow-md max-h-56 object-contain border border-gray-200">
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input @change="handleFileChange" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="file" placeholder="Image">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Image</label>
+                        <input @change="handleFileChange" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition" accept="image/*" type="file" placeholder="Image">
                         <InputError :message="form.errors.image" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input v-model="form.name" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Category name">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Category name</label>
+                        <input v-model="form.name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition" type="text" placeholder="Category name">
                         <InputError :message="form.errors.name" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input v-model="form.type" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Category type">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Category type</label>
+                        <input v-model="form.type" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition" type="text" placeholder="Category type">
                         <InputError :message="form.errors.type" />
                     </div>
-                    <div class="w-full col-span-3">
+                    <div>
                         <button v-if="!props.categ.name" class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
                             <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
                             Create

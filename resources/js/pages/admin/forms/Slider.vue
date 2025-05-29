@@ -87,34 +87,54 @@ function showSuccessMessage(title:string, message:string){
 <template>
     <Head title="Slider item" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="px-10 w-full mt-8">
-            <h1 class="text-lg"><span v-if="!slide">Add Slider Item</span><span v-else>{{ slide.id }}</span></h1>
-            <div class="row mt-8">
-                <form @submit.prevent="submit" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div v-if="form.image" class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <img :src="form.image" alt="image">
+        <div class="max-w-3xl">
+            <div class="bg-white rounded-xl p-8">
+                <h1 class="text-2xl font-bold mb-8 text-gray-700 flex items-center gap-2">
+                    <span v-if="!slide">Add Slider Item</span>
+                    <span v-else>Edit Slider #{{ slide.id }}</span>
+                </h1>
+                <form @submit.prevent="submit" class="space-y-6">
+                    <div v-if="form.image" class="flex justify-center mb-4">
+                        <img :src="form.image" alt="image" class="rounded-lg shadow-md max-h-56 object-contain border border-gray-200" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input @change="handleFileChange" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="file" placeholder="Image">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Image</label>
+                        <input
+                            @change="handleFileChange"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition"
+                            type="file"
+                            accept="image/*"
+                        >
                         <InputError :message="form.errors.image" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <input v-model="form.heading" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Heading">
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Heading</label>
+                        <input
+                            v-model="form.heading"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition"
+                            type="text"
+                            placeholder="Heading"
+                        >
                         <InputError :message="form.errors.heading" />
                     </div>
-                    <div class="w-full col-span-2 mt-5 md:mt-0 md:col-auto">
-                        <textarea rows="5" v-model="form.sub_title" class="w-full px-4 py-2 border-[1px] border-gray-400 rounded-md" type="text" placeholder="Sub heading">
-                        </textarea>
+                    <div>
+                        <label class="block text-gray-600 font-medium mb-1">Sub Title</label>
+                        <textarea
+                            rows="4"
+                            v-model="form.sub_title"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-400 focus:border-green-400 transition"
+                            placeholder="Sub heading"
+                        ></textarea>
                         <InputError :message="form.errors.sub_title" />
                     </div>
-                    <div class="w-full col-span-3">
-                        <button v-if="!slide" class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
+                    <div class="flex justify-end">
+                        <button
+                            class="bg-green-600 hover:bg-green-700 transition text-white px-6 py-2 rounded-md font-semibold flex items-center gap-2 shadow"
+                            type="submit"
+                            :disabled="form.processing"
+                        >
                             <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
-                            Create
-                        </button>
-                        <button v-else class="bg-green-700 hover:bg-green-900 text-white px-4 py-2 rounded-md" type="submit">
-                            <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
-                            Update
+                            <span>{{ slide ? 'Update' : 'Create' }}</span>
                         </button>
                     </div>
                 </form>
