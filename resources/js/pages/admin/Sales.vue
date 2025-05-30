@@ -3,6 +3,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/vue3';
 import { ref, watch } from 'vue';
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -45,6 +46,12 @@ watch(search, (newSearch) => {
         replace: true,
     });
 });
+
+const goToPage = (page: number, max_pages: number)=>{
+    if (page > 0 && page <= max_pages){
+        router.get(`/admin/contacts?page=${page}`);
+    }
+}
 
 </script>
 <template>
@@ -89,6 +96,11 @@ watch(search, (newSearch) => {
                     </tr>
                 </tbody>
             </table>
+            <div class="mt-10 flex items-center">
+                <button class="bg-gray-800 text-white px-1 py-1 rounded-md mr-3 hover:bg-gray-950" @click="goToPage(sales.current_page - 1, sales.last_page)"><ChevronLeft /></button>
+                {{ sales.current_page }}
+                <button class="bg-gray-800 text-white px-1 py-1 rounded-md ml-3 hover:bg-gray-950" @click="goToPage(sales.current_page + 1, sales.last_page)"><ChevronRight /></button>
+            </div>
         </div>
     </AppLayout>
 </template>
