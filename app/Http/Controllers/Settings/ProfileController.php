@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Models\SellerRequest;
 
 class ProfileController extends Controller
 {
@@ -24,6 +25,16 @@ class ProfileController extends Controller
         ]);
     }
 
+
+    public function userRequest(Request $request): Response
+    {
+        $buyerId = auth()->id();
+        return Inertia::render('settings/UserProfile', [
+            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'status' => $request->session()->get('status'),
+            'isRequested' => SellerRequest::where('buyer_id', $buyerId)->exists(),
+        ]);
+    }
     /**
      * Update the user's profile information.
      */

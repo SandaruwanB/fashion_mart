@@ -13,6 +13,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\DashboardSlideController;
 use App\Http\Controllers\TestimonialsController;
 use App\Http\Middleware\RedirectIfAuthenticated;
+use App\Http\Controllers\SellerRequestController;
 
 
 Route::middleware([RedirectIfAuthenticated::class])->group(function () {
@@ -48,6 +49,8 @@ Route::middleware(['auth', 'role:buyer'])->group(function (){
     Route::put('cart/validate', [SalesController::class, 'validateOrders'])->name('cart.validate');
 
     Route::get('purchase/history', [SalesController::class, 'getHistory'])->name('purchse.history');
+
+    Route::post('seller/request', [SellerRequestController::class, 'store'])->name('seller.request.store');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
