@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Models\Product;
 use App\Models\SalesLines;
+use Illuminate\Support\Facades\Auth;
 
 class SalesController extends Controller
 {
@@ -30,6 +31,14 @@ class SalesController extends Controller
 
         return Inertia::render('admin/Sales', [
             'sales' => $sales,
+        ]);
+    }
+
+    public function getCart(){
+        $authUser = Auth::user()->id;
+        $sales = SalesLines::with(['product'])->where('buyer_id', $authUser)->where('status','!=', 'done')->get();
+        return Inertia::render('user/Cart', [
+            'cartData' => $sales
         ]);
     }
 
@@ -87,5 +96,13 @@ class SalesController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function removeCartItem(string $id)
+    {
+        $cartItem = SalesLines::findOrFail($id);
+        $cartItem->delete();
+
+        return redirect()->back()->with('success', 'cart item successfully removed');
     }
 }

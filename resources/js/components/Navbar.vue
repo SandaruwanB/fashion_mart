@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { Input } from '@/components/ui/input';
-import { type SharedData, type User, type CartItem } from '@/types';
-import { Link, useForm, usePage } from '@inertiajs/vue3';
+import { type CartItem, type SharedData, type User } from '@/types';
+import { Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { ShoppingCart } from 'lucide-vue-next';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-
-
-
 
 const dropdownOpen = ref(false);
 const cartDropdownOpen = ref(false);
@@ -96,6 +93,21 @@ const links = [
         show: user ? false : true,
     },
 ];
+
+function reloadCart() {
+    router.reload({
+        only: ['cartItems'],
+    });
+}
+
+function removeItem(id: number) {
+    router.delete(`/buyer/cart/remove/${id}`, {
+        onSuccess: () => {
+            console.log('cart item removed');
+            reloadCart();
+        },
+    });
+}
 </script>
 
 <template>
@@ -139,7 +151,12 @@ const links = [
                         @click="toggleCartDropdown()"
                     >
                         <ShoppingCart :size="18" />
-                        <span v-if="cartItems.length > 0" class="absolute -right-2 -top-2 rounded-full bg-red-600 px-1.5 py-0.5 text-xs leading-none text-white"> {{ cartItems.length }} </span>
+                        <span
+                            v-if="cartItems.length > 0"
+                            class="absolute -right-2 -top-2 rounded-full bg-red-600 px-1.5 py-0.5 text-xs leading-none text-white"
+                        >
+                            {{ cartItems.length }}
+                        </span>
                     </button>
                     <transition name="fade">
                         <div
@@ -147,7 +164,7 @@ const links = [
                             ref="dropdownRefCart"
                             class="absolute right-0 top-10 z-50 w-72 rounded border border-gray-200 bg-white px-2 shadow-lg"
                         >
-                            <div class="flex items-center justify-between border-b pb-3 mb-3">
+                            <div class="mb-3 flex items-center justify-between border-b pb-3">
                                 <h2 class="text-lg font-semibold text-gray-800">Your Cart</h2>
                             </div>
                             <div v-if="cartItems.length > 0" class="max-h-72 space-y-4 overflow-y-auto pr-1">
@@ -164,16 +181,20 @@ const links = [
                                         <p class="text-xs text-gray-500">Qty: {{ item.qty }}</p>
                                         <p class="text-xs text-gray-500">Rs.{{ item.price }}</p>
                                     </div>
-                                    <div class="text-right">
+                                    <div class="flex flex-col items-end gap-2 text-right">
                                         <span class="text-sm font-semibold text-gray-800">Rs. {{ item.qty * item.price }}</span>
+                                        <button
+                                            @click="removeItem(item.id)"
+                                            class="rounded bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700"
+                                        >
+                                            Remove
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                             <div v-else class="py-8 text-center text-sm text-gray-500">🛒 Your cart is empty.</div>
-                            <div v-if="cartItems.length > 0" class="flex items-center justify-between border-t pt-4">
-                                <div class="text-sm text-gray-700">
-                                    Total: <span class="font-bold text-gray-900"></span>
-                                </div>
+                            <div class="flex items-center justify-center border-t pt-4 pb-3">
+                                <Link :href="route('buyer.cart.view')">View All</Link>
                             </div>
                         </div>
                     </transition>
