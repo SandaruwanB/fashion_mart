@@ -11,9 +11,20 @@ class TestimonialsController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $testimonials = Testimonials::with(['user'])->paginate(20);
+        $search = $request->input('search');
+
+        $testimonials = Testimonials::with('user')
+            ->when($search, function ($query, $search) {
+                $query->where('comment', 'like', '%' . $search . '%')
+                    ->orWhereHas('user', function ($q) use ($search) {
+                        $q->where('name', 'like', '%' . $search . '%');
+                    });
+            })
+            ->paginate(20)
+            ->withQueryString();
+
         return Inertia::render('admin/Testimonials', [
             'testimonials' => $testimonials
         ]);

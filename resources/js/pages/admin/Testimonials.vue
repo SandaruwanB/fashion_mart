@@ -2,7 +2,7 @@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { Trash2, ChevronLeft, ChevronRight, ShieldPlus, ShieldMinus } from 'lucide-vue-next';
 import Swal from 'sweetalert2';
 
@@ -33,9 +33,16 @@ const props = defineProps<{
     }
 }>();
 
+watch(search, (newSearch) => {
+    router.get(route('admin.testimonials'), { search: newSearch }, {
+        preserveState: true,
+        replace: true,
+    });
+});
+
 const goToPage = (page: number, max_pages: number)=>{
     if (page > 0 && page <= max_pages){
-        router.get(`/admin/product/category?page=${page}`);
+        router.get(`/admin/testimonials?page=${page}`);
     }
 }
 
