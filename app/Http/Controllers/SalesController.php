@@ -20,7 +20,7 @@ class SalesController extends Controller
         $sellerId = auth()->id();
 
         $productIds = Product::where('seller_id', $sellerId)->pluck('id');
-        $orders = SalesLines::with(['product', 'buyer'])->whereIn('product_id', $productIds)->where('status', 'sale')->orderByDesc('created_at')->paginate(20);
+        $orders = SalesLines::with(['product', 'buyer'])->whereIn('product_id', $productIds)->where('status', 'done')->orderByDesc('created_at')->paginate(20);
         return Inertia::render('seller/Orders', ['sales' => $orders]);
     }
 
