@@ -16,7 +16,6 @@ const search = ref('');
 
 const props = defineProps<{
     sales: {
-        id : number,
         total : number,
         per_page : number,
         current_page : number,

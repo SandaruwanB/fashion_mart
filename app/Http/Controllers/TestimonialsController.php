@@ -13,7 +13,10 @@ class TestimonialsController extends Controller
      */
     public function index()
     {
-        return Inertia::render('admin/Testimonials');
+        $testimonials = Testimonials::with(['user'])->paginate(20);
+        return Inertia::render('admin/Testimonials', [
+            'testimonials' => $testimonials
+        ]);
     }
 
     /**
@@ -30,6 +33,24 @@ class TestimonialsController extends Controller
     public function store(Request $request)
     {
         //
+    }
+
+    public function enable(string $id)
+    {
+        $testimonial = Testimonials::findOrFail($id);
+        $testimonial->update([
+            'is_approved' => true
+        ]);
+        return redirect()->back()->with('success', 'Testimonial successfully updated');
+    }
+
+    public function disable(string $id)
+    {
+        $testimonial = Testimonials::findOrFail($id);
+        $testimonial->update([
+            'is_approved' => false
+        ]);
+        return redirect()->back()->with('success', 'Testimonial successfully updated');
     }
 
     /**
@@ -59,8 +80,11 @@ class TestimonialsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Testimonials $testimonials)
+    public function destroy(string $id)
     {
-        //
+        $testimonial = Testimonials::findOrFail($id);
+        $testimonial->delete();
+
+        return redirect()->back()->with('success', 'Testimonial successfully removed');
     }
 }

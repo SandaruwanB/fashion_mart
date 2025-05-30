@@ -79,6 +79,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('admin/slider/{id}', [DashboardSlideController::class, 'destroy'])->name('slider.delete');
 
     Route::get('admin/testimonials', [TestimonialsController::class, 'index']);
+    Route::delete('admin/testimonials/{id}', [TestimonialsController::class, 'destroy'])->name('testimonial.delete');
+    Route::put('admin/testimonials/active/{id}', [TestimonialsController::class, 'enable'])->name('testimonial.enable');
+    Route::put('admin/testimonials/deactive/{id}', [TestimonialsController::class, 'disable'])->name('testimonial.disable');
 });
 
 require __DIR__.'/settings.php';
