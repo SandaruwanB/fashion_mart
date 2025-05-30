@@ -38,4 +38,12 @@ export interface User {
     updated_at: string;
 }
 
+export interface CartItem {
+  id: number;
+  name: string;
+  qty: number;
+  price: number;
+  image?: string | null;
+}
+
 export type BreadcrumbItemType = BreadcrumbItem;

@@ -24,8 +24,6 @@ class RedirectIfAuthenticated
                 return redirect('admin/dashboard');
             } elseif ($user->role->name === 'seller') {
                 return redirect('sell/dashboard');
-            } else{
-                return redirect('/');
             }
         }
 
