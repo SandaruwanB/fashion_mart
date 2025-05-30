@@ -43,7 +43,7 @@ export interface CartItem {
   name: string;
   qty: number;
   price: number;
-  image?: string | null;
+  image: string | null | undefined;
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;

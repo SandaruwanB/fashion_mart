@@ -45,6 +45,9 @@ Route::middleware(['auth', 'role:buyer'])->group(function (){
     Route::get('cart/view', [SalesController::class, 'getCart'])->name('buyer.cart.view');
     Route::post('cart/add', [SalesController::class, 'store'])->name('buyer.item.create');
     Route::put('cart/value/{id}', [SalesController::class, 'updateQty'])->name('buyer.cart.qty');
+    Route::put('cart/validate', [SalesController::class, 'validateOrders'])->name('cart.validate');
+
+    Route::get('purchase/history', [SalesController::class, 'getHistory'])->name('purchse.history');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {

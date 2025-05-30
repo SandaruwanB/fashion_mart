@@ -56,7 +56,7 @@ const searchProducts = () => {
 const dropdownItems = [
     {
         name: 'My purchases',
-        url: 'seller.products',
+        url: 'purchse.history',
         visible: true,
     },
     {

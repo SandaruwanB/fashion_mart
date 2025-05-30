@@ -13,7 +13,6 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const search = ref('');
-
 const props = defineProps<{
     sales: {
         total : number,

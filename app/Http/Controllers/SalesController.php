@@ -34,6 +34,26 @@ class SalesController extends Controller
         ]);
     }
 
+    public function getHistory(Request $request){
+        $search = $request->input('search');
+        $authUser = Auth::user()->id;
+
+        $sales = SalesLines::with('product')
+            ->where('buyer_id', $authUser)
+            ->when($search, function ($query, $search) {
+                $query->whereHas('product', function ($q) use ($search) {
+                    $q->where('name', 'like', '%' . $search . '%');
+                });
+            })
+            ->orderByDesc('created_at')
+            ->paginate(20)
+            ->withQueryString();
+
+        return Inertia::render('user/Purchases', [
+            'sales' => $sales,
+        ]);
+    }
+
     public function getCart(){
         $authUser = Auth::user()->id;
         $sales = SalesLines::with(['product'])->where('buyer_id', $authUser)->where('status','!=', 'done')->get();
@@ -101,6 +121,16 @@ class SalesController extends Controller
     public function update(Request $request, string $id)
     {
         //
+    }
+
+    public function validateOrders()
+    {
+        $buyerId = auth()->id();
+        SalesLines::where('buyer_id', $buyerId)
+            ->where('status', '!=', 'done')
+            ->update(['status' => 'done']);
+
+        return redirect()->back()->with('success', 'cart item successfully validated');
     }
 
     public function updateQty(Request $request, string $id)

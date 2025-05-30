@@ -128,13 +128,13 @@ function submitCardPayment() {
 
     isLoading.value = true;
 
-
+    router.put('/cart/validate',{});
 
     setTimeout(() => {
         isLoading.value = false;
         showCardForm.value = false;
         paymentSuccess.value = true;
-        router.reload();
+        cart.value = [];
     }, 2000);
 }
 </script>
