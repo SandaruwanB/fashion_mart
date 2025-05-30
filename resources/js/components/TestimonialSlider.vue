@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Carousel, Slide } from 'vue3-carousel';
-import { Star } from 'lucide-vue-next';
 
 const mainCarouselConfMd = {
     itemsToShow: 3,
@@ -35,8 +34,7 @@ const images = ref<string[]>([
                         <v-icon v-for="n in starsCount" :key="n" name="fa-star" scale="1.2" />
                     </div>
                     <div class="p-0 m-0 mb-4 px-20 text-center">
-                        <span class="text-sm text-gray-400">daksgh shjdgashjd sadjhas jhdgasd asjhdb jhasbd
-                            asdlhasjdh asdkjdkjasd nasdjknasjd asdkjnaskd assdkjnaskd askdnkjasnd askdjnasd
+                        <span class="text-sm text-gray-400">I ordered a linen shirt and was blown away by the quality. The fabric feels premium, and the stitching is flawless. Fast delivery and great customer service too. I’ll definitely shop again!
                         </span>
                     </div>
                 </div>
@@ -53,8 +51,7 @@ const images = ref<string[]>([
                     <h3 class="text-lg font-bold text-gray-700 text-center">Sanath Nishantha</h3>
                     <div class="my-2"></div>
                     <div class="p-0 m-0 mb-4 px-20 text-center">
-                        <span class="text-sm text-gray-400">daksgh shjdgashjd sadjhas jhdgasd asjhdb jhasbd
-                            asdlhasjdh asdkjdkjasd nasdjknasjd asdkjnaskd assdkjnaskd askdnkjasnd askdjnasd
+                        <span class="text-sm text-gray-400">I was worried about online sizes, but the fit guide was spot on. The dress I got fits like it was tailored for me, and I got compliments the first day I wore it!
                         </span>
                     </div>
                 </div>

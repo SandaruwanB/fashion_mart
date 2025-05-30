@@ -126,10 +126,22 @@ class SalesController extends Controller
     public function validateOrders()
     {
         $buyerId = auth()->id();
-        SalesLines::where('buyer_id', $buyerId)
-            ->where('status', '!=', 'done')
-            ->update(['status' => 'done']);
+        $salesLines = SalesLines::with('product')
+        ->where('buyer_id', $buyerId)
+        ->where('status', '!=', 'done')
+        ->get();
 
+        foreach ($salesLines as $line) {
+            $product = $line->product;
+
+            if ($product) {
+                $product->available_qty = max(0, $product->available_qty - $line->qty);
+                $product->sold_qty = ($product->sold_qty ?? 0) + $line->qty;
+                $product->save();
+            }
+            $line->status = 'done';
+            $line->save();
+        }
         return redirect()->back()->with('success', 'cart item successfully validated');
     }
 
