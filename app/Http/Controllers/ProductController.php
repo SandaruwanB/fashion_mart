@@ -15,7 +15,8 @@ class ProductController extends Controller
      * Display a listing of the resource.
      */
     public function index(){
-        return Inertia::render('admin/Products');
+        $products = Product::with(['seller:id,name'])->paginate(20);
+        return Inertia::render('admin/Products', ['products' => $products]);
     }
 
     public function indexUser(){
