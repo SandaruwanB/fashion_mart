@@ -6,7 +6,6 @@ use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\ProductCategController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SalesController;
-use App\Http\Controllers\UserRequestsController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -78,7 +77,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('admin/contacts/{id}', [ContactsController::class, 'update']);
 
     Route::get('admin/sales', [SalesController::class, 'index'])->name('admin.sales');
-    Route::get('admin/requests', [UserRequestsController::class, 'index']);
+
+    Route::get('admin/requests', [SellerRequestController::class, 'index'])->name('admin.requests');
+    Route::put('admin/requests/approve/{id}', [SellerRequestController::class, 'approve'])->name('admin.request.approve');
+    Route::delete('admin/requests/{id}', [SellerRequestController::class, 'destroy'])->name('admin.request.remove');
 
     Route::get('admin/slider', [DashboardSlideController::class, 'index']);
     Route::get('admin/slider/add', [DashboardSlideController::class, 'create']);

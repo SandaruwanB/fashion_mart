@@ -10,6 +10,7 @@ class SellerRequest extends Model
         'nic',
         'contact',
         'address',
+        'status',
         'buyer_id'
     ];
 

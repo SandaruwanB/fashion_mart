@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('nic');
             $table->string('contact');
             $table->string('address');
+            $table->boolean('status');
             $table->foreignId('buyer_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
         });
