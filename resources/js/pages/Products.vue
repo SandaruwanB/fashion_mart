@@ -1,81 +1,117 @@
 <script setup lang="ts">
-    import { Head, router } from '@inertiajs/vue3';
-    import Navbar from '@/components/Navbar.vue';
-    import Footer from '@/components/Footer.vue';
-    import CategorySlide from "@/components/CategorySlide.vue";
-    import { Search } from 'lucide-vue-next';
-    import { ref, computed } from 'vue';
-    import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import CategorySlide from '@/components/CategorySlide.vue';
+import Footer from '@/components/Footer.vue';
+import Navbar from '@/components/Navbar.vue';
+import { type SharedData, type User } from '@/types';
+import { Head, router, usePage, Link } from '@inertiajs/vue3';
+import { ChevronLeft, ChevronRight, Search } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
 
-    const props = defineProps<{
-        categs : Array<{
-            id : number,
-            name : string,
-            type : string,
-            image : string
-        }>,
-        products : {
-            total : number,
-            per_page : number,
-            current_page : number,
-            last_page : number,
-            data : Array<{
-                id : number,
-                name : string,
-                sub_name : string,
-                available_qty : number,
-                sold_qty : number,
-                rating : number,
-                price : number,
-                images : string[],
-            }>
-        }
-    }>();
+const page = usePage<SharedData>();
+const user = page.props.auth.user as User;
 
-    const search = ref('');
+const props = defineProps<{
+    categs: Array<{
+        id: number;
+        name: string;
+        type: string;
+        image: string;
+    }>;
+    products: {
+        total: number;
+        per_page: number;
+        current_page: number;
+        last_page: number;
+        data: Array<{
+            id: number;
+            name: string;
+            sub_name: string;
+            available_qty: number;
+            sold_qty: number;
+            rating: number;
+            price: number;
+            images: string[];
+        }>;
+    };
+}>();
 
-    const filteredProducts = computed(() =>
-        props.products.data.filter(product =>
-            product.name.toLowerCase().includes(search.value.toLowerCase())
-        )
-    );
+const showModal = ref(false);
+const selectedProduct = ref(null);
+const selectedQty = ref(1);
+const showLoginModal = ref(false);
 
-    const goToPage = (page: number, max_pages: number)=>{
-        if (page > 0 && page <= max_pages){
-            router.get(`/products?page=${page}`);
-        }
+function openLoginModal() {
+    showLoginModal.value = true;
+}
+
+function openQtyModal(id: any) {
+    if (!user){
+        openLoginModal();
+    } else{
+        selectedProduct.value = id;
+        selectedQty.value = 1;
+        showModal.value = true;
     }
+}
+
+function addToCart() {
+    if (!selectedProduct.value || selectedQty.value < 1) return;
+
+    router.post(
+        '/cart/add',
+        {
+            product_id: selectedProduct.value,
+            qty: selectedQty.value,
+        },
+        {
+            onSuccess: () => {
+                showModal.value = false;
+                alert('Product added to cart!');
+            },
+        },
+    );
+}
+
+const search = ref('');
+
+const filteredProducts = computed(() => props.products.data.filter((product) => product.name.toLowerCase().includes(search.value.toLowerCase())));
+
+const goToPage = (page: number, max_pages: number) => {
+    if (page > 0 && page <= max_pages) {
+        router.get(`/products?page=${page}`);
+    }
+};
 </script>
 <template>
     <Head title="Products" />
     <Navbar />
-    <div class="container mx-auto py-10 overflow-hidden mt-20">
+    <div class="container mx-auto mt-20 overflow-hidden py-10">
         <div class="overflow-hidden">
-            <h1 class="text-gray-700 text-md md:text-lg font-semibold tracking-wide">Categories</h1>
-            <div class="w-full py-[1px] bg-green-400"></div>
+            <h1 class="text-md font-semibold tracking-wide text-gray-700 md:text-lg">Categories</h1>
+            <div class="w-full bg-green-400 py-[1px]"></div>
         </div>
         <div class="w-full overflow-hidden">
             <CategorySlide :categs="categs" />
         </div>
-        <div class="grid grid-cols-5 gap-4 mt-5">
+        <div class="mt-5 grid grid-cols-5 gap-4">
             <div class="text-center">
-                <div class="border border-gray-300 rounded-sm">
-                    <h1 class="text-lg text-gray-500 font-semibold mt-2">Filters</h1>
+                <div class="rounded-sm border border-gray-300">
+                    <h1 class="mt-2 text-lg font-semibold text-gray-500">Filters</h1>
                     <div class="mt-10 px-5 pb-10">
-                        <div class="text-start pb-2">
-                            <input id="available_products" type="checkbox">
+                        <div class="pb-2 text-start">
+                            <input id="available_products" type="checkbox" />
                             <label for="available_products" class="ml-2 text-gray-700">Available Products</label>
                         </div>
-                        <div class="text-start pb-2">
-                            <input id="price_range" type="checkbox">
+                        <div class="pb-2 text-start">
+                            <input id="price_range" type="checkbox" />
                             <label for="price_range" class="ml-2 text-gray-700">Price Range</label>
                         </div>
-                        <div class="text-start pb-2">
-                            <input id="top_rated" type="checkbox">
+                        <div class="pb-2 text-start">
+                            <input id="top_rated" type="checkbox" />
                             <label for="top_rated" class="ml-2 text-gray-700">Top Rated</label>
                         </div>
-                        <div class="text-start pb-2">
-                            <input id="seller" type="checkbox">
+                        <div class="pb-2 text-start">
+                            <input id="seller" type="checkbox" />
                             <label for="seller" class="ml-2 text-gray-700">Seller</label>
                         </div>
                     </div>
@@ -87,52 +123,88 @@
                         <h1 class="text-lg">Products</h1>
                     </div>
                     <div class="relative">
-                        <input
-                            type="text"
-                            class="border border-gray-600 pl-8 py-1 rounded-md"
-                            placeholder="Search..."
-                            v-model="search"
-                        />
-                        <div class="absolute top-1 left-1">
+                        <input type="text" class="rounded-md border border-gray-600 py-1 pl-8" placeholder="Search..." v-model="search" />
+                        <div class="absolute left-1 top-1">
                             <Search />
                         </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-5">
-                    <div v-for="product in filteredProducts" :key="product.id" class="bg-white shadow p-2">
-                        <img
-                          :src="product.images[0]"
-                          class="rounded-sm h-40 object-cover mx-auto"
-                          alt="product"
-                        />
-                        <div class="flex justify-between mt-2">
-                            <h1 class="font-bold text-lg">{{ product.name }}</h1>
-                            <h1 class="text-green-500 font-bold">{{ product.price }} LKR</h1>
+                <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-5">
+                    <div v-for="product in filteredProducts" :key="product.id" class="bg-white p-2 shadow">
+                        <img :src="product.images[0]" class="mx-auto h-40 rounded-sm object-cover" alt="product" />
+                        <div class="mt-2 flex justify-between">
+                            <h1 class="text-lg font-bold">{{ product.name }}</h1>
+                            <h1 class="font-bold text-green-500">{{ product.price }} LKR</h1>
                         </div>
                         <div>
-                            <div class="flex items-start mb-2">
-                                <span v-for="i in 5" :key="i" class="text-yellow-800 text-xl">
-                                {{ i <= product.rating ? '★' : '☆' }}
+                            <div class="mb-2 flex items-start">
+                                <span v-for="i in 5" :key="i" class="text-xl text-yellow-800">
+                                    {{ i <= product.rating ? '★' : '☆' }}
                                 </span>
                                 <span class="ml-2 text-lg text-gray-600">({{ product.rating }})</span>
                             </div>
                             <p class="text-gray-500">{{ product.sub_name }}</p>
                         </div>
                         <div class="mt-1 flex justify-between">
-                            <p class="text-gray-500"><span class="text-blue-800 font-bold">{{ product.sold_qty }}</span> Items Sold</p>
-                            <p class="text-gray-500"><span class="text-red-800 font-bold">{{ product.available_qty }}</span> Items Left</p>
+                            <p class="text-gray-500">
+                                <span class="font-bold text-blue-800">{{ product.sold_qty }}</span> Items Sold
+                            </p>
+                            <p class="text-gray-500">
+                                <span class="font-bold text-red-800">{{ product.available_qty }}</span> Items Left
+                            </p>
+                        </div>
+                        <div class="mt-4">
+                            <button @click="openQtyModal(product.id)" class="w-full rounded bg-green-600 py-2 text-white hover:bg-green-700">
+                                Add to Cart
+                            </button>
                         </div>
                     </div>
                     <div v-if="filteredProducts.length === 0" class="col-span-5">
-                        <div class="text-center border py-1 border-[rgba(89,167,227,0.6)] bg-[rgba(89,167,227,0.2)] w-full rounded-md">
+                        <div class="w-full rounded-md border border-[rgba(89,167,227,0.6)] bg-[rgba(89,167,227,0.2)] py-1 text-center">
                             No Products to show
                         </div>
                     </div>
                 </div>
                 <div class="mt-10 flex items-center">
-                    <button class="bg-gray-800 text-white px-1 py-1 rounded-md mr-3 hover:bg-gray-950" @click="goToPage(products.current_page - 1, products.last_page)"><ChevronLeft /></button>
-                        {{ products.current_page }}
-                    <button class="bg-gray-800 text-white px-1 py-1 rounded-md ml-3 hover:bg-gray-950" @click="goToPage(products.current_page + 1, products.last_page)"><ChevronRight /></button>
+                    <button
+                        class="mr-3 rounded-md bg-gray-800 px-1 py-1 text-white hover:bg-gray-950"
+                        @click="goToPage(products.current_page - 1, products.last_page)"
+                    >
+                        <ChevronLeft />
+                    </button>
+                    {{ products.current_page }}
+                    <button
+                        class="ml-3 rounded-md bg-gray-800 px-1 py-1 text-white hover:bg-gray-950"
+                        @click="goToPage(products.current_page + 1, products.last_page)"
+                    >
+                        <ChevronRight />
+                    </button>
+                </div>
+                <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+                    <div class="w-96 rounded bg-white p-6 shadow-md">
+                        <h2 class="mb-4 text-xl font-semibold">Enter Quantity</h2>
+                        <input type="number" v-model.number="selectedQty" min="1" class="mb-4 w-full rounded border p-2" placeholder="Quantity" />
+                        <div class="flex justify-end gap-2">
+                            <button @click="showModal = false" class="px-4 py-2 text-gray-600 hover:text-black">Cancel</button>
+                            <button @click="addToCart" class="rounded bg-green-600 px-4 py-2 text-white hover:bg-green-700">Add</button>
+                        </div>
+                    </div>
+                </div>
+                <div v-if="showLoginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+                    <div class="animate-fade-in w-11/12 max-w-sm rounded-xl bg-white p-6 shadow-lg">
+                        <div class="mb-4 flex items-center justify-between">
+                            <h2 class="text-xl font-semibold text-gray-800">Login Required</h2>
+                            <button @click="showLoginModal = false" class="text-2xl leading-none text-gray-500 hover:text-black">&times;</button>
+                        </div>
+                        <p class="mb-6 text-gray-600">Please log in to add items to your cart.</p>
+                        <div class="flex justify-end gap-3">
+                            <button @click="showLoginModal = false" class="px-4 py-2 text-gray-600 hover:text-black">Cancel</button>
+                            <Link href="/login" class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-700"> Login </Link>
+                        </div>
+                        <div class="flex justify-center mt-3">
+                            <h3 class="text-gray-700">Don't have an account? <Link class="text-blue-800 hover:underline ml-2" href="/register">Register</Link> </h3>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
