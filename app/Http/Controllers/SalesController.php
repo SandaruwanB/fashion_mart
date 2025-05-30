@@ -12,8 +12,25 @@ class SalesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(){
-        return Inertia::render('admin/Sales');
+    public function index(Request $request){
+        $search = $request->input('search');
+
+        $sales = SalesLines::with(['buyer', 'product'])
+            ->when($search, function ($query, $search) {
+                $query->where(function ($subQuery) use ($search) {
+                    $subQuery->whereHas('product', function ($q) use ($search) {
+                        $q->where('name', 'like', '%' . $search . '%');
+                    })->orWhereHas('buyer', function ($q) use ($search) {
+                        $q->where('name', 'like', '%' . $search . '%');
+                    });
+                });
+            })
+            ->paginate(20)
+            ->withQueryString();
+
+        return Inertia::render('admin/Sales', [
+            'sales' => $sales,
+        ]);
     }
 
     public function indexSeller(Request $request){
