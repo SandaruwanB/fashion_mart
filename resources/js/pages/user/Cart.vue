@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import Footer from '@/components/Footer.vue';
 import Navbar from '@/components/Navbar.vue';
-import { Head, router, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
+import { CreditCard, Wallet, Wallet2 } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 
 const props = defineProps<{
     cartData: Array<{
-        id : number,
+        id: number;
         product: {
             name: string;
             price: number;
@@ -17,6 +18,40 @@ const props = defineProps<{
     }>;
 }>();
 
+const showPaymentModal = ref(false);
+const selectedPaymentMethod = ref('');
+const showCardForm = ref(false);
+const isLoading = ref(false);
+const paymentSuccess = ref(false);
+
+const paymentMethods = [
+    {
+        key: 'card',
+        label: 'Card Payment',
+        description: 'Pay securely using your debit or credit card.',
+        icon: CreditCard,
+        disabled: false,
+    },
+    {
+        key: 'cod',
+        label: 'Cash on Delivery',
+        description: '',
+        icon: Wallet,
+        disabled: true,
+    },
+    {
+        key: 'koko',
+        label: 'Koko Pay',
+        description: '',
+        icon: Wallet2,
+        disabled: true,
+    },
+];
+
+function selectPaymentMethod(method: string) {
+    selectedPaymentMethod.value = method;
+}
+
 const cart = ref(
     props.cartData.map((item) => ({
         ...item,
@@ -26,17 +61,26 @@ const cart = ref(
 
 const subtotal = computed(() => cart.value.reduce((total, item) => total + item.qty * item.product.price, 0));
 
-function increaseQty(index: number) {
+function increaseQty(index: number, id:number) {
     const item = cart.value[index];
     if (item.qty < item.product.available_qty) {
         item.qty++;
+        updateQty(id, index);
     }
 }
 
-function decreaseQty(index: number) {
+function decreaseQty(index: number, id:number) {
     if (cart.value[index].qty > 1) {
         cart.value[index].qty--;
+        updateQty(id, index);
     }
+}
+
+function updateQty (id:number, lineIndex:number){
+    const qty = cart.value[lineIndex].qty;
+    router.put(`/cart/value/${id}`, {
+        qty : qty
+    });
 }
 
 function reloadCart() {
@@ -45,7 +89,7 @@ function reloadCart() {
     });
 }
 
-function removeItem(index: number, id:number) {
+function removeItem(index: number, id: number) {
     cart.value.splice(index, 1);
     router.delete(`/buyer/cart/remove/${id}`, {
         onSuccess: () => {
@@ -53,6 +97,45 @@ function removeItem(index: number, id:number) {
             reloadCart();
         },
     });
+}
+
+const cardForm = ref({
+    name: '',
+    number: '',
+    expiry: '',
+    cvv: '',
+});
+
+function proceedPayment() {
+    if (selectedPaymentMethod.value === 'card') {
+        showPaymentModal.value = false;
+        showCardForm.value = true;
+    } else {
+        alert(`${selectedPaymentMethod.value} is currently unavailable.`);
+    }
+}
+
+function submitCardPayment() {
+    if (
+        !cardForm.value.name ||
+        !cardForm.value.number.match(/^\d{16}$/) ||
+        !cardForm.value.expiry.match(/^(0[1-9]|1[0-2])\/\d{2}$/) ||
+        !cardForm.value.cvv.match(/^\d{3}$/)
+    ) {
+        alert('Please enter valid card details.');
+        return;
+    }
+
+    isLoading.value = true;
+
+
+
+    setTimeout(() => {
+        isLoading.value = false;
+        showCardForm.value = false;
+        paymentSuccess.value = true;
+        router.reload();
+    }, 2000);
 }
 </script>
 
@@ -64,12 +147,16 @@ function removeItem(index: number, id:number) {
         <div class="mx-auto mt-32 max-w-6xl">
             <h2 class="mb-6 text-3xl font-bold">Your Shopping Cart</h2>
             <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-                <div v-if="cart.length === 0" class="text-center py-20 text-gray-600 col-span-2">
+                <div v-if="cart.length === 0" class="col-span-2 py-20 text-center text-gray-600">
                     <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 7h11L17 13M9 21a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2z" />
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 7h11L17 13M9 21a1 1 0 100-2 1 1 0 000 2zm6 0a1 1 0 100-2 1 1 0 000 2z"
+                        />
                     </svg>
                     <h2 class="mt-4 text-xl font-semibold">Your cart is empty</h2>
-                    <p class="text-sm mt-1">Looks like you haven’t added anything yet.</p>
+                    <p class="mt-1 text-sm">Looks like you haven't added anything yet.</p>
                     <Link href="/products" class="mt-6 inline-block rounded bg-green-600 px-6 py-2 text-white hover:bg-green-700">Shop Now</Link>
                 </div>
                 <div v-else class="space-y-4 md:col-span-2">
@@ -79,10 +166,10 @@ function removeItem(index: number, id:number) {
                             <h4 class="text-lg font-semibold">{{ item.product.name }}</h4>
                             <p class="text-gray-500">Rs. {{ item.product.price.toFixed(2) }}</p>
                             <div class="mt-2 flex items-center gap-2">
-                                <button @click="decreaseQty(index)" class="rounded bg-gray-200 px-2 py-1">-</button>
+                                <button @click="decreaseQty(index, item.id)" class="rounded bg-gray-200 px-2 py-1">-</button>
                                 <input type="text" v-model.number="item.qty" class="w-12 rounded border text-center" />
                                 <button
-                                    @click="increaseQty(index)"
+                                    @click="increaseQty(index, item.id)"
                                     :disabled="item.qty >= item.product.available_qty"
                                     class="rounded bg-gray-200 px-2 py-1 disabled:opacity-50"
                                 >
@@ -108,7 +195,93 @@ function removeItem(index: number, id:number) {
                         <span>Total:</span>
                         <span>Rs. {{ subtotal.toFixed(2) }}</span>
                     </p>
-                    <button class="mt-6 w-full rounded-lg bg-green-600 py-3 font-semibold text-white hover:bg-green-700">Proceed to Checkout</button>
+                    <button
+                        @click="showPaymentModal = true"
+                        class="mt-6 w-full rounded-lg bg-green-600 py-3 font-semibold text-white hover:bg-green-700"
+                    >
+                        Proceed to Checkout
+                    </button>
+                </div>
+
+                <div v-if="showPaymentModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+                    <div class="animate-fade-in w-11/12 max-w-md rounded-xl bg-white p-6 shadow-xl">
+                        <div class="mb-4 flex items-center justify-between">
+                            <h2 class="text-xl font-bold text-gray-800">Choose Payment Method</h2>
+                            <button @click="showPaymentModal = false" class="text-2xl text-gray-500 hover:text-black">&times;</button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div
+                                v-for="method in paymentMethods"
+                                :key="method.key"
+                                @click="!method.disabled && selectPaymentMethod(method.key)"
+                                :class="[
+                                    'relative rounded-lg border px-4 py-3 transition',
+                                    method.disabled
+                                        ? 'cursor-not-allowed border-gray-300 bg-gray-100 text-gray-400'
+                                        : selectedPaymentMethod === method.key
+                                          ? 'cursor-pointer border-green-600 bg-green-50'
+                                          : 'cursor-pointer border-gray-300 hover:border-green-500',
+                                ]"
+                            >
+                                <h3 class="flex items-center gap-2 text-lg font-medium">
+                                    <component :is="method.icon" class="h-5 w-5" /> {{ method.label }}
+                                </h3>
+                                <p class="mt-1 text-sm" :class="method.disabled ? 'text-red-500' : 'text-gray-500'">
+                                    {{ method.disabled ? 'Currently not available' : method.description }}
+                                </p>
+                                <div v-if="method.disabled" class="absolute right-2 top-2 rounded bg-red-100 px-2 py-0.5 text-xs text-red-700">
+                                    Unavailable
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex justify-end gap-3">
+                            <button @click="showPaymentModal = false" class="px-4 py-2 text-gray-600 hover:text-black">Cancel</button>
+                            <button
+                                @click="proceedPayment"
+                                class="rounded-md bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-700"
+                                :disabled="!selectedPaymentMethod"
+                            >
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-if="showCardForm" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+                    <div class="animate-fade-in w-full max-w-md rounded-lg bg-white p-6 shadow-lg">
+                        <h2 class="mb-4 text-xl font-bold text-gray-800">Card Payment</h2>
+
+                        <div class="space-y-4">
+                            <input v-model="cardForm.name" type="text" placeholder="Cardholder Name" class="w-full rounded border p-2" />
+                            <input v-model="cardForm.number" type="text" maxlength="16" placeholder="Card Number" class="w-full rounded border p-2" />
+                            <div class="flex gap-4">
+                                <input v-model="cardForm.expiry" type="text" maxlength="5" placeholder="MM/YY" class="w-1/2 rounded border p-2" />
+                                <input v-model="cardForm.cvv" type="text" maxlength="3" placeholder="CVV" class="w-1/2 rounded border p-2" />
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex justify-end gap-3">
+                            <button @click="showCardForm = false" class="px-4 py-2 text-gray-600">Cancel</button>
+                            <button
+                                @click="submitCardPayment"
+                                class="flex items-center rounded-md bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-700"
+                                :disabled="isLoading"
+                            >
+                                <span v-if="isLoading" class="mr-2 h-5 w-5 animate-spin rounded-full border-t-2 border-solid border-white"></span>
+                                <span>{{ isLoading ? 'Processing...' : 'Pay Now' }}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-if="paymentSuccess" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+                    <div class="animate-fade-in w-full max-w-sm rounded-xl bg-white p-6 text-center shadow-xl">
+                        <h2 class="mb-4 text-2xl font-bold text-green-600">Payment Successful</h2>
+                        <p class="mb-6 text-gray-700">Thank you! Your order has been placed.</p>
+                        <button @click="paymentSuccess = false" class="rounded-md bg-green-600 px-6 py-2 text-white hover:bg-green-700">Close</button>
+                    </div>
                 </div>
             </div>
         </div>

@@ -103,6 +103,15 @@ class SalesController extends Controller
         //
     }
 
+    public function updateQty(Request $request, string $id)
+    {
+        $saleOrder = SalesLines::findOrFail($id);
+
+        $saleOrder->update([
+            'qty' => $request->qty
+        ]);
+
+    }
     /**
      * Remove the specified resource from storage.
      */
