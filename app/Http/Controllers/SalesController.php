@@ -63,7 +63,20 @@ class SalesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $buyerId = auth()->id();
+        $product = Product::findOrFail($request->product_id);
+        $total_price = $product->price * $request->qty;
+
+        SalesLines::create([
+            'buyer_id' => $buyerId,
+            'product_id' => $request->product_id,
+            'status' => 'draft',
+            'qty' => $request->qty,
+            'unit_price' => $product->price,
+            'total_price' => $total_price
+        ]);
+
+        return redirect()->back()->with('success', 'cart item successfully added');
     }
 
     /**

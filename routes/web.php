@@ -43,6 +43,7 @@ Route::middleware(['auth', 'role:seller'])->group(function (){
 Route::middleware(['auth', 'role:buyer'])->group(function (){
     Route::delete('buyer/cart/remove/{id}', [SalesController::class, 'removeCartItem'])->name('buyer.cart.remove');
     Route::get('cart/view', [SalesController::class, 'getCart'])->name('buyer.cart.view');
+    Route::post('cart/add', [SalesController::class, 'store'])->name('buyer.item.create');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {

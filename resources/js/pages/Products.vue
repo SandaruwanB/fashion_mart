@@ -57,16 +57,12 @@ function openQtyModal(id: any) {
 function addToCart() {
     if (!selectedProduct.value || selectedQty.value < 1) return;
 
-    router.post(
-        '/cart/add',
-        {
+    router.post(route('buyer.item.create'),{
             product_id: selectedProduct.value,
             qty: selectedQty.value,
-        },
-        {
+        },{
             onSuccess: () => {
                 showModal.value = false;
-                alert('Product added to cart!');
             },
         },
     );
